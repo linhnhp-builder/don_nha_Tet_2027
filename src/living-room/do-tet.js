@@ -22,7 +22,7 @@ function dungTet(g){if(TET.g)return;const n=TET.g=new T.Group;g.add(n);nocDan();
  const[k,x]=TX.cv(256),v=x.createRadialGradient(256,64,4,256,64,63);v.addColorStop(0,'rgba(255,96,22,.95)');v.addColorStop(.45,'rgba(240,74,16,.5)');v.addColorStop(1,'rgba(220,60,10,0)');x.translate(-512,0);x.scale(3,2);x.fillStyle=v;x.fillRect(0,0,256,128);TET.tho=mesh(new T.PlaneGeometry(4.6,5),new T.MeshBasicMaterial({map:W.tex(k),transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false}),[RW/2-2.3,.016,-.9],{to:n,c:0,r:0});TET.tho.rotation.x=-Math.PI/2}
 const mat3=()=>TET.truc??=std({color:'#5a2c16',roughness:.5});
 const doLich=n=>{const m=TET.lichM;if(TET.so===n)return;TET.so=n;m.map.image=veLich(n);m.map.needsUpdate=true};
-const san=k=>{O.floorM.roughness=.34-.19*k;O.floorM.envMapIntensity=.5+.4*k},no=k=>{LV.o.mai.userData.tree.userData.bloom(k);TET.dao.userData.bloom(k)},NO=[.34,.78,1];
+const san=k=>{O.floorM.roughness=.44-.17*k;O.floorM.envMapIntensity=.5+.45*k},no=k=>{LV.o.mai.userData.tree.userData.bloom(k);TET.dao.userData.bloom(k)},NO=[.34,.78,1];
 // ánh đèn thờ: dùng lại đèn điểm có sẵn, không thêm đèn mới cho điện thoại
 const sangTho=k=>{TET.tho.material.opacity=.42*k;if(rig==='toi')return;orbL.color.set('#ff6a1e');orbL.distance=9;orbL.position.set(160+RW/2+1.3,2.8,-.9);orbL.intensity=9*k};
 const denBan=k=>{if(!TET.g)return;TET.chup.emissiveIntensity=1.5*k;TET.quang.material.opacity=.5*k;TET.quang.visible=k>0};

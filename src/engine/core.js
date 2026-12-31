@@ -44,7 +44,7 @@ ban:{x:80,sun:8,c:'#ffd29a',sp:[-10,9,3.5],st:[0,0,0],h:1.15,f:.95,bg:'#6f8b96',
 // hc: màu trời và màu đất hắt lên, fc: màu đèn phụ, bg và bg2: chân trời và đỉnh trời
 sang:{x:160,ph:'nha',sun:9.2,c:'#fff0d6',sp:[-10,9,2.6],st:[0,0,0],h:1.3,hc:['#cfe6f2','#a58a66'],f:.9,bg:'#d9ecdf',bg2:'#8cc4cf',s:8.5},
 chieu:{x:160,ph:'nha',sun:10.5,c:'#ff8b36',sp:[-10,5.2,4],st:[0,0,0],h:.78,hc:['#e9b3a6','#8a5638'],f:.5,fc:'#ffbe8c',bg:'#ffc574',bg2:'#dd735a',s:8.5},
-den:{x:160,ph:'nha',sun:1.25,c:'#ffbe70',sp:[1.4,11,2.4],st:[0,0,0],h:.5,hc:['#7f7fc0','#5a3626'],f:.3,fc:'#b3aee6',lamp:26,lp:[-1,3.5,-2.6],eve:1,bg:'#c4757c',bg2:'#3b3767',s:8.5},
+den:{x:160,ph:'nha',sun:1.25,c:'#ffbe70',sp:[1.4,11,2.4],st:[0,0,0],h:.5,hc:['#7f7fc0','#5a3626'],f:.3,fc:'#d2c2d6',lamp:26,lp:[-1,3.5,-2.6],eve:1,bg:'#c4757c',bg2:'#3b3767',s:8.5},
 toi:{x:160,ph:'nha',sun:0,sp:[-10,8,2],st:[0,0,0],h:.42,f:.3,lamp:30,lp:[-.4,4.4,-1.6],eve:1,bg:'#4a2f55',s:4},tho:{x:200,sun:3.2,c:'#ffdcae',sp:[-6,10,9],st:[0,1.6,0],h:.8,f:.6,lamp:16,lp:[0,5,3.4],bg:'#8a4431',s:7}};
 // đặt đèn theo một bộ số, trộn hai bộ để chuyển từ sáng sang chiều, từ chiều sang tối
 const HC=['#bcd6dc','#8a6a4c'],FC='#ffe6cc';function tronDen(a,b,k){const p=RIG[a],q=RIG[b],doi=!!p.eve!==!!q.eve,l=(u,v)=>(u||0)+((v||0)-(u||0))*k,L=(u,v)=>u.map((w,i)=>l(w,v[i])),C=(u,v)=>'#'+new T.Color(u).lerp(new T.Color(v),k).getHexString();return{...q,...(doi?{sun:k<.5?p.sun*(1-2*k):q.sun*(2*k-1),c:k<.5?p.c:q.c,sp:k<.5?p.sp:q.sp}:{sun:l(p.sun,q.sun),c:C(p.c,q.c),sp:L(p.sp,q.sp)}),hc:[0,1].map(i=>C((p.hc||HC)[i],(q.hc||HC)[i])),fc:C(p.fc||FC,q.fc||FC),bg2:C(p.bg2||p.bg,q.bg2||q.bg),st:L(p.st,q.st),h:l(p.h,q.h),f:l(p.f,q.f),lamp:l(p.lamp,q.lamp),lp:q.lp||p.lp,eve:k<.5?p.eve:q.eve,bg:C(p.bg,q.bg)}}
