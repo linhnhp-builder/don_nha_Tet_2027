@@ -1,0 +1,16 @@
+{
+  "name": "don-nha-don-tet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node tests/play.mjs"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5",
+    "@fontsource/phudu": "^5",
+    "three": "0.159.0"
+  },
+  "devDependencies": { "playwright": "^1" }
+}

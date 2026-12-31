@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Dọn nhà đón Tết</title>
+<meta name="claude:search" content="Game 3D chơi trên điện thoại: một tuần dọn nhà từ 23 tháng Chạp tới giao thừa. Rửa chén, xếp bàn làm việc và sách vở, trải chiếu gấp mền, kê lại đồ đạc, quét nhà, lau nhà, lau bàn thờ tổ tiên. Mỗi tối đánh một câu đàn, bảy câu thành một bài. Không tính điểm, không thua, có tiếng.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<style>
+/*FONTS*/
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#3a4a3f;color:#f4e6c3;font:500 17px/1.4 'Be Vietnam Pro',system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#c{position:fixed;inset:0;width:100%;height:100%;height:100dvh;display:block;touch-action:none}
+#veil{position:fixed;inset:0;background:#1b1712;opacity:0;transition:opacity .42s;pointer-events:none;display:grid;place-items:center;z-index:5}#veil.on{opacity:1;pointer-events:auto}
+#card{text-align:center;padding:24px}#card b{font:600 20px/1 Phudu,sans-serif;color:#e2836a}#card h2{font:800 clamp(40px,13vw,76px)/1.04 Phudu,sans-serif;margin:10px 0 14px;color:#f2d489;text-wrap:balance}#card p{margin:0;max-width:26ch;text-wrap:balance}
+#foot{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;padding-inline:16px;z-index:2}
+#hint{position:fixed;top:calc(62px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-6px);width:max-content;max-width:min(32ch,calc(100vw - 32px));box-sizing:border-box;margin:0;opacity:0;transition:opacity .3s,transform .3s;text-align:center;background:rgba(27,23,18,.86);padding:8px 14px 9px;text-wrap:balance;pointer-events:none;z-index:2}#hint:empty{display:none}#hint.on{opacity:1;transform:translate(-50%,0)}#hint.on.mo{opacity:.14}
+#go,#eve{font:700 23px/1.1 Phudu,sans-serif;color:#2a1a0e;background:#f2d489;border:0;border-bottom:4px solid #a3331f;padding:16px 26px 14px;min-height:56px;cursor:pointer;pointer-events:auto;touch-action:manipulation}#go:active,#eve:active{transform:translateY(3px);border-bottom-width:1px}
+.top{position:fixed;top:calc(8px + env(safe-area-inset-top));background:rgba(27,23,18,.66);border:0;color:#f4e6c3;font:inherit;font-size:15px;padding:12px 14px;min-height:46px;cursor:pointer;touch-action:manipulation;z-index:3}#snd{right:8px}#back{left:8px}
+#list{position:fixed;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:grid;padding:calc(62px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));z-index:1}
+.giay{margin:auto;width:min(430px,100%);box-sizing:border-box;background:#efe2c2;color:#3a2618;padding:20px 20px 18px;box-shadow:0 10px 34px rgba(20,12,4,.45);transform:rotate(-.6deg)}
+.giay h1{font:800 clamp(33px,10.4vw,46px)/1 Phudu,sans-serif;margin:0;color:#a3331f;text-wrap:balance}#sub{margin:7px 0 10px;font-size:16px}
+#rows{list-style:none;margin:0;padding:0;border-top:2px solid #3a2618}#rows li{border-bottom:1px solid rgba(58,38,24,.28)}
+#rows button{display:flex;align-items:center;gap:14px;width:100%;min-height:clamp(44px,7.1dvh,58px);background:none;border:0;padding:0 4px;font:600 22px/1.1 Phudu,sans-serif;color:inherit;text-align:left;cursor:pointer;touch-action:manipulation}#rows i{font-style:normal;font-weight:800;color:#a3331f;width:1.6em}#rows button:active{background:rgba(163,51,31,.12)}
+#rows .toi{background:#f2d489}#rows .xong span{text-decoration:line-through;text-decoration-color:#a3331f;text-decoration-thickness:3px;opacity:.72}
+.duoi{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}#eve{background:#a3331f;color:#f7e6bf;border-bottom-color:#5c1712}#eve:disabled{background:none;color:#7b6249;border:2px dashed #b39a76;cursor:default;transform:none}
+#reset{background:none;border:0;font:inherit;font-size:15px;color:#6b4c36;text-decoration:underline;min-height:46px;padding:0 4px;cursor:pointer}
+:focus-visible{outline:3px solid #f2d489;outline-offset:2px}.giay :focus-visible{outline-color:#a3331f}[hidden]{display:none!important}
+@media(max-height:520px) and (orientation:landscape){.giay{width:min(720px,100%);padding:14px 20px}#rows{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}#list{padding-top:12px}.giay h1{font-size:32px}.duoi{margin-top:10px}#hint{top:8px;max-width:min(38ch,calc(100vw - 260px))}#foot{align-items:flex-end;right:env(safe-area-inset-right)}}
+@media(min-width:900px){#list{justify-content:start;padding-left:6vw}}
+@media(prefers-reduced-motion:reduce){#hint,#veil{transition:none}}
+</style></head><body>
+<canvas id="c" role="img" aria-label="Căn nhà đang được dọn"></canvas>
+<div id="list"><div class="giay"><h1>Dọn nhà đón Tết</h1><p id="sub">Mỗi ngày một việc, tối một câu đàn.</p><ol id="rows"></ol><div class="duoi"><button id="eve" disabled>Đón giao thừa</button><button id="reset" hidden>Dọn lại từ đầu</button></div></div></div>
+<button id="back" class="top" hidden>Việc nhà</button><button id="snd" class="top" aria-pressed="false">Tắt tiếng</button>
+<div id="foot"><p id="hint" role="status"></p><button id="go" hidden></button></div>
+<div id="veil" class="on"><div id="card"></div></div>
+<script src="three.min.js"></script><script>
+/*TEX*/
+</script><script>
+/*WORLD*/
+</script><script>
+/*ROOMS*/
+</script><script>
+(()=>{
+/*GAME*/
+})();
+</script></body></html>
