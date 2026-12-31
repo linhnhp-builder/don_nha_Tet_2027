@@ -11,7 +11,7 @@ function veCanh(c,bac){const p=Math.min(3,devicePixelRatio||1),b=c.getBoundingCl
 function veChon(){document.querySelectorAll('#mien canvas').forEach((c,i)=>TET.hoa(c.getContext('2d'),36,38,33,!i));if(!$('chon').hidden)document.querySelectorAll('#chon canvas').forEach((c,i)=>veCanh(c,!i))}
 const vao=i=>{chang=DAY[i].gd;DAY[i].viec?go(i):eve()};
 const mo=f=>()=>{if(busy)return;audio();ac?.resume();f()};
-function chonMien(v){sv.mien=VUNG.v=v;store.set();document.body.dataset.mien=v;$('chon').hidden=true;if(ren&&document.body.classList.contains('ready'))backdrop();list()}
+function chonMien(v){sv.mien=VUNG.v=v;store.set();document.body.dataset.mien=v;$('chon').hidden=true;if(ren&&document.body.classList.contains('ready'))st==='pho'?raPho():backdrop();list();if(st==='pho'&&!sv.ten)hoiTen()}
 function list(){
   document.body.dataset.mien=VUNG.v;
   const nx=DAY.findIndex(d=>!sv.done[d.id]);

@@ -5,6 +5,8 @@
 // n: tên · l: câu mở đầu · x: câu lúc xong · ve: câu khi về ngắm phòng khách, chỉ có ở việc làm nhà đổi khác
 // cau: câu nhạc 8 nhịp, 0 là nghỉ, số là nốt MIDI. Bảy câu này là bài tập trên cây đàn.
 const BPM=84;
+// tên nhà gợi ý lúc treo biển, người chơi gõ tên khác cũng được. Biển luôn viết "Nhà" ở trước
+const TEN_NHA={bac:['Bà Nội','Mẹ Hương','Bác Cả','Cô Hoa','Cậu Út','Mình'],nam:['Má Hường','Ngoại','Út Lan','Cô Ba','Chú Bảy','Mình']};
 const GD=[['truoc','Trước Tết'],['trong','Trong Tết'],['sau','Sau Tết']];
 const DAY=[
   // ---------------- trước Tết

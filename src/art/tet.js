@@ -35,6 +35,7 @@ L.san=()=>{
   for(const s of[-1,1]){const l=longDen();l.position.set(s*2.42,5.1,-2.05);g.add(l)}
   // cây nêu, chỉ dựng từ 23 tháng Chạp
   O.neu=neu();O.neu.position.set(-2.75,0,-.9);g.add(O.neu);
+  PHO.bienTen(2.7,g,[0,5.02,-3.1]); // biển tên nhà, cùng tấm với ngoài phố
   g.userData.doi=()=>{ // thay theo miền
     if(g.userData.v===VUNG.v)return;g.userData.v=VUNG.v;if(O.sanDo)g.remove(O.sanDo);O.sanDo=G();g.add(O.sanDo);O.sanTuong.color.set(bac()?'#f8d98a':'#9ccabd');O.sanTuong.emissive.set(bac()?'#ffc85a':'#6fb0a0');
     if(bac()){const q=quat();q.position.set(2.85,0,-1.2);O.sanDo.add(q);O.sanDo.add(mua(9,9,150,[0,0,1]))}
@@ -213,4 +214,4 @@ function trangTri(){const g=G();
 // xác hoa cho việc quét mùng Bốn
 function xacHoa(){const q=new T.CircleGeometry(1,8),p=q.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setXYZ(i,x*(.72+.2*y),y,.3*(x*x+y*y))}q.rotateX(-Math.PI/2);q.computeVertexNormals();
   return[[q,std(VUNG.bac?{color:'#f78fb0',emissive:'#a02a50',emissiveIntensity:.25,roughness:.8,side:T.DoubleSide}:{color:'#ffc928',emissive:'#a86000',emissiveIntensity:.35,roughness:.8,side:T.DoubleSide}),[.085,.13],[1,.6,1]],[ball(1,8,6),std({color:'#7a1d16',roughness:.5}),[.06,.085],[.62,.3,1]],[(()=>{const g=new T.PlaneGeometry(2,1.4,3,1),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,(i%2)*.35);g.rotateX(-Math.PI/2);g.computeVertexNormals();return g})(),std({color:'#d8332a',roughness:.4,side:T.DoubleSide}),[.1,.14],[1,1,1]]]}
-return{san,neu,lo,toGiay,giayCung,bongBay,ca,nguoi,baoLiXi,la,laM,lat,banh,gaoT,dauT,MON,MAM,mon,mam,khoiT,CON,banBau,xucXac,keo,trangTri,xacHoa,chau,hoa,giay,chu,quat,vanTho,tick(dt,t){for(const f of nhip)f(dt,t)}}})();
+return{san,neu,lo,toGiay,giayCung,bongBay,ca,nguoi,baoLiXi,la,laM,lat,banh,gaoT,dauT,MON,MAM,mon,mam,khoiT,CON,banBau,xucXac,keo,trangTri,xacHoa,chau,hoa,giay,chu,quat,vanTho,mua,tick(dt,t){for(const f of nhip)f(dt,t)}}})();
