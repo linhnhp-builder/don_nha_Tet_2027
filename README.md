@@ -17,6 +17,7 @@ node tests/play.mjs goi-banh bac  # chỉ thử một việc
 | Chữ, thứ tự việc, câu nhạc | `content/days.js` | Xem nhanh |
 | Một việc | `src/chores/<việc>/` | Việc đó, cả hai miền |
 | Phòng khách, đồ đạc, cây đào và cây mai | `src/living-room/`, `src/art/rooms.js` | Kê nhà, quét, lau, giao thừa |
+| Món Tết hiện trong phòng khách sau mỗi việc, cảnh về ngắm nhà | `src/living-room/do-tet.js` | `node tests/qc.mjs phong` |
 | Sân nhà, thau lửa, lá cây | `src/san/`, `src/art/tet.js` | Tuốt lá, ông Táo, lì xì, hoá vàng, trồng cây |
 | Món ăn, bánh, người, bầu cua | `src/art/tet.js` | Việc có món đó |
 | Cây đàn (tuỳ chọn), giao thừa | `src/evening/` | Rửa bát và giao thừa |
@@ -27,6 +28,7 @@ node tests/play.mjs goi-banh bac  # chỉ thử một việc
 - Việc này không gọi mã của việc kia. Đồ dùng chung nằm ở `src/san/`, `src/living-room/`, `src/art/`.
 - Khác nhau giữa hai miền: trong `content/days.js` viết `['Bắc','Nam']`, trong mã dùng `v2('Bắc','Nam')` hoặc `VUNG.bac`.
 - Đàn là thú vui lúc rảnh, không thuộc việc Tết: chỉ mở từ lối "Phòng đàn" nhỏ trong cảnh nhà ở bìa, xong việc không mời đàn.
+- Việc nào làm nhà đổi khác thì có tên trong `XEM` (`src/living-room/do-tet.js`) và có câu `ve` trong `content/days.js`: xong việc sẽ về ngắm phòng khách rồi mới mời việc kế. Món nào hiện là theo `sv.done[id]`, không theo số việc đã xong.
 - Ảnh thẻ việc ở `content/the/`. Đổi cảnh thì chụp lại: `npm run build && node scripts/anh-the.mjs && npm run build`.
 - Độ nét nằm ở đầu `src/engine/boot.js`. Máy yếu thì hạ từng nấc, không xuống dưới 1.75 điểm ảnh cho mỗi điểm màn hình.
 

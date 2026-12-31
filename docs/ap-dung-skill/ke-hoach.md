@@ -43,13 +43,15 @@ Luôn tuân theo docs/ap-dung-skill/huong-game.md. Ý nào trái file đó thì 
 
 Việc ghi "không đổi" thì mời thẳng việc kế tiếp, không dừng ở phòng khách.
 
-## Bước 1. Dựng lại nền
+## Bước 1. Dựng lại nền (xong)
 - Nhánh mới `phong-khach/hai-mien` từ `main` mới nhất.
 - Mang `CLAUDE.md`, `docs/ap-dung-skill`, `.claude/skills` sang, để mọi phiên Claude dùng chung một bộ luật.
 - Sửa README của `main`: câu "Test chạy qua thì gộp vào main" thành "gộp là việc của Lin".
 - Chụp phòng khách, bìa, sân của cả hai miền để so trước và sau.
 
-## Bước 2. Chuyển flow sang bản mới
+## Bước 2. Chuyển flow sang bản mới (xong, chờ Lin xem ảnh)
+- Đã chạy với 8 việc: ong-tao, don-ban, don-giuong, ke-nha, quet-nha, lau-nha, ban-tho, li-xi. Bốn việc ghi "mới" trong bảng làm ở Bước 4.
+- Từ mùng Một, phòng khách sáng trở lại. Đèn miền Bắc mới là bộ số đầu tiên, chỉnh kỹ ở Bước 3.
 - Về ngắm phòng khách, và các thay đổi có sẵn trong bảng trên, tính theo `sv.done[id]`.
 - Không đổi cấu trúc dữ liệu lưu.
 - Thêm kiểm tra vào QC: mỗi việc hiện đúng món, ở cả hai miền, kể cả khi làm lệch thứ tự.

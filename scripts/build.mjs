@@ -6,7 +6,7 @@ const font=(name,pkg,w)=>[['vietnamese',VI],['latin',LA]].map(([s,u])=>`@font-fa
 const fonts=[600,700,800].map(w=>font('Phudu','phudu',w)).join('')+font("'Be Vietnam Pro'",'be-vietnam-pro',500);
 const chores=fs.readdirSync(path.join(root,'src/chores')).sort().map(d=>`src/chores/${d}/index.js`);
 for(const m of rd('content/days.js').matchAll(/viec:'([^']+)'/g))if(!chores.includes(`src/chores/${m[1]}/index.js`))throw Error(`content/days.js gọi việc "${m[1]}" nhưng không có thư mục src/chores/${m[1]}`);
-const game=['content/days.js','src/engine/core.js','src/living-room/index.js','src/san/index.js',...chores,'src/engine/sparks.js','src/evening/dan.js','src/evening/giao-thua.js','src/engine/menu.js','src/engine/boot.js'].map(rd).join('\n');
+const game=['content/days.js','src/engine/core.js','src/living-room/index.js','src/living-room/do-tet.js','src/san/index.js',...chores,'src/engine/sparks.js','src/evening/dan.js','src/evening/giao-thua.js','src/engine/menu.js','src/engine/boot.js'].map(rd).join('\n');
 const THE={};for(const m of['bac','nam']){THE[m]={};const d=`content/the/${m}`;if(fs.existsSync(path.join(root,d)))for(const f of fs.readdirSync(path.join(root,d)).sort())THE[m][f.replace('.jpg','')]='data:image/jpeg;base64,'+fs.readFileSync(path.join(root,d,f)).toString('base64')}
 const put={FONTS:fonts,TEX:rd('src/art/textures.js'),WORLD:rd('src/art/kitchen-piano.js'),ROOMS:rd('src/art/rooms.js'),TET:rd('src/art/tet.js'),GAME:'const THE='+JSON.stringify(THE)+';\n'+game};
 let html=rd('src/page.html').replace('<script src="three.min.js"></script>',()=>`<script>${rd('node_modules/three/build/three.min.js')}</script>`);

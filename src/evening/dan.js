@@ -1,7 +1,8 @@
 // ================= cây đàn: thú vui lúc rảnh, chỉ vào từ nút riêng ở bìa
 const trail=[...Array(9)].map((_,i)=>{const q=spr(.3-i*.025);q.visible=false;scene.add(q);return q});let P=null,pBuilt=false;const row=n=>sv.song[n]||NHAC[n].cau;let nh=0,tuDanh=false;
 // xong một việc: mừng một chút rồi mời việc kế tiếp. Đàn không nằm trong việc Tết.
-function finish(){st='xong';sv.done[D.id]=1;store.set();ghost();S.xong();anMung();wait(.35,()=>{say(tx(D.x));moiTiep()})}
+// Việc làm nhà đổi khác thì đọc xong câu mừng là về ngắm phòng khách, rồi mới mời việc kế. Làm lại lần nữa thì thôi.
+function finish(){const moi=!sv.done[D.id]&&coXem(D.id);viecMoi=moi?D.id:'';st='xong';sv.done[D.id]=1;store.set();ghost();S.xong();anMung();wait(.35,()=>{say(tx(D.x));if(!moi)moiTiep()});if(moi)wait(3.4,ngam)}
 function anMung(){const m=$('mung');m.innerHTML='<b>Xong!</b>';for(let i=0;i<26;i++){const q=document.createElement('i');q.style.cssText=`left:${Math.random()*100}%;--dx:${(Math.random()-.5)*160}px;--r:${Math.random()*900-450}deg;animation-duration:${1.6+Math.random()*1.4}s;animation-delay:${Math.random()*.5}s`;m.append(q)}clearTimeout(m.t);m.t=setTimeout(()=>m.innerHTML='',3600)}
 const keTiep=()=>{const n=DAY.findIndex((d,i)=>i>cur&&!sv.done[d.id]);return n<0?DAY.findIndex(d=>!sv.done[d.id]):n};
 function moiTiep(){const m=keTiep();if(m>=0)btn(tx(DAY[m].n),()=>vao(m));else btn('Về danh sách việc',home)}

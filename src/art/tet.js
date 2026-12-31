@@ -206,7 +206,7 @@ function keo(i){const g=G(),m=std({color:['#d8332a','#2f8a6b','#e8a01c'][i%3],ro
 
 // ================= phòng khách: đồ trang trí theo miền
 function trangTri(){const g=G();
-  const p=mesh(new T.PlaneGeometry(.95,.95),std({map:mt('phuc',()=>giay(400,400,(x,w)=>{x.fillStyle='#b3231b';x.fillRect(0,0,w,w);x.strokeStyle='#e2b04a';x.lineWidth=14;x.strokeRect(20,20,w-40,w-40);x.save();x.translate(w/2,w/2);x.rotate(Math.PI/4);x.fillStyle='#f3c95f';chu(x,'Phúc',0,8,170,330);x.restore()})),roughness:.85}),[2.2,1.85,-4.46],{to:g,c:0});p.rotation.z=Math.PI/4;
+  const p=mesh(new T.PlaneGeometry(.95,.95),std({map:mt('phuc',()=>giay(400,400,(x,w)=>{x.fillStyle='#b3231b';x.fillRect(0,0,w,w);x.strokeStyle='#e2b04a';x.lineWidth=14;x.strokeRect(20,20,w-40,w-40);x.save();x.translate(w/2,w/2);x.rotate(Math.PI/4);x.fillStyle='#f3c95f';chu(x,'Phúc',0,8,170,330);x.restore()})),roughness:.85}),[2.26,1.42,-4.44],{to:g,c:0});p.rotation.z=Math.PI/4;p.scale.setScalar(.58);
   if(VUNG.bac){const q=quat();q.position.set(-2.55,-.1,6.6);g.add(q);g.add(mua(7,5,70,[0,-.1,7.4]))}
   else{const q=vanTho();q.position.set(-2.7,-.1,6.5);g.add(q);const d=duaHauTrai();d.position.set(-1.75,.36,6.9);g.add(d)}
   return g}
