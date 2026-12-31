@@ -16,6 +16,8 @@ node tests/play.mjs 4             # chỉ thử một việc, 0 là việc đầ
 | Chữ, câu nhạc | `content/days.js` | Xem nhanh |
 | Một việc nhà | `src/chores/<việc>/` | Việc đó |
 | Phòng khách, đồ đạc | `src/living-room/`, `src/art/rooms.js` | Kê nhà, quét, lau, giao thừa |
+| Món Tết theo ngày, cảnh về phòng khách | `src/living-room/do-tet.js` | `node tests/qc.mjs phong` |
+| Cây mai, cành đào | `src/art/cay.js` | Phòng khách, đàn, giao thừa |
 | Đàn mỗi tối, giao thừa | `src/evening/` | Một việc bất kỳ và giao thừa |
 | Máy quay, cảm ứng, tiếng, lưu | `src/engine/` | Tất cả |
 
