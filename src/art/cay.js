@@ -1,6 +1,6 @@
 // Cây hoa ngày Tết: đào miền Bắc, mai miền Nam. Hai dáng: cây trồng chậu và cành cắm bình.
 // Thân và cành thon dần ra ngọn, bông mọc thành chùm trên nhánh nhỏ, nụ nở dần theo bloom(0..1).
-// CAY(cao, số bông, hạt giống, bán kính gốc, {bac, canhBinh, laNon}). userData: tips mắt cành, F lưới bông, bloom(k) nở, bloom(k,true) hoa tàn không còn nụ, bo() dọn bộ nhớ
+// CAY(cao, số bông, hạt giống, bán kính gốc, {bac, canhBinh, laNon}). userData: tips mắt cành, F lưới bông, bloom(k) nở, bloom(k,true) hoa tàn: không còn nụ, lá non mọc thêm, bo() dọn bộ nhớ
 const CAY=(()=>{
 const T=THREE,{std,tex}=W,V=(x,y,z)=>new T.Vector3(x,y,z),UP=V(0,1,0),TAU=Math.PI*2,mix=(a,b,k)=>a+(b-a)*k;
 // ---- lưới tự dựng, có màu từng đỉnh
@@ -44,6 +44,6 @@ function cay(h,n,seed,rad=.09,{bac=VUNG.bac,canhBinh=false,laNon=true}={}){const
  const F=lop(K.bong,K.hoa,n,(o,i,c)=>{const b=cho[i];nhin(o,b.p,b.huong,b.xoay);o.scale.setScalar(b.s);c.setScalar(b.sang)});F.castShadow=true;
  // nụ xếp ngược thứ tự bông: bông nào nở thì nụ chỗ đó mất. Thêm một ít nụ luôn còn
  const con=Math.round(n*.3),U=lop(K.nu,K.nho,n+con,(o,i,c)=>{if(i<con){const m=mat[r()*mat.length|0];nhin(o,m.p,m.d.clone().addScaledVector(V(r()-.5,r()*.6,r()-.5),1.3).normalize(),0);o.scale.setScalar(h*.0072*(.7+r()*.6))}else{const b=cho[n-1-(i-con)];nhin(o,b.p.clone().addScaledVector(b.huong,-cx*.9),b.huong,0);o.scale.setScalar(b.s*.27);c.setScalar(Math.min(1,b.sang+.1))}});
- if(laNon)lop(K.la,K.nho,Math.round(n*(kieu==='mai'?.34:.42)),(o,i,c)=>{const m=mat[r()*mat.length|0];nhin(o,m.p,m.d.clone().addScaledVector(V(r()-.5,r()*.7,r()-.5),1.5).normalize(),r()*7);o.scale.setScalar(h*(.03+r()*.026));c.set(q.mauLa[r()*3|0])});
- g.userData={tips:mat.map(m=>m.p),F,bo(){go.dispose();g.traverse(o=>o.isInstancedMesh&&o.dispose())},bloom(k,tan){F.count=Math.round(n*Math.min(1,Math.max(0,k)));U.count=tan?0:con+n-F.count}};g.userData.bloom(1);return g}
+ const la0=Math.round(n*(kieu==='mai'?.34:.42)),la1=n,LA=laNon&&lop(K.la,K.nho,la1,(o,i,c)=>{const m=mat[r()*mat.length|0];nhin(o,m.p,m.d.clone().addScaledVector(V(r()-.5,r()*.7,r()-.5),1.5).normalize(),r()*7);o.scale.setScalar(h*(.03+r()*.026));c.set(q.mauLa[r()*3|0])});
+ g.userData={tips:mat.map(m=>m.p),F,bo(){go.dispose();g.traverse(o=>o.isInstancedMesh&&o.dispose())},bloom(k,tan){F.count=Math.round(n*Math.min(1,Math.max(0,k)));U.count=tan?0:con+n-F.count;if(LA)LA.count=tan?Math.round(la0+(la1-la0)*Math.min(1,Math.max(0,(.72-k)/.3))):la0}};g.userData.bloom(1);return g}
 return cay})();

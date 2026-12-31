@@ -58,15 +58,17 @@ Việc ghi "không đổi" thì mời thẳng việc kế tiếp, không dừng 
 
 DỪNG: gửi ảnh từng việc, Bắc và Nam cạnh nhau.
 
-## Bước 3. Chuyển hình sang bản mới, mỗi mục một commit (xong, chờ Lin thử trên điện thoại)
+## Bước 3. Chuyển hình sang bản mới, mỗi mục một commit (xong, Lin đã duyệt)
 1. Cây đào và cây mai ở phòng khách, sân, bìa (xong).
 2. Đèn 26, 27, 28 cho từng miền (xong).
 3. Sàn, gỗ, tường và bóng ở chân đồ (xong).
 
 DỪNG: Lin xem ảnh và chơi thử trên điện thoại. Bản mới vẽ nét hơn bản cũ nên máy phải làm nhiều hơn, cần thử máy thật.
 
-## Bước 4. Phần mới cho trong và sau Tết
+## Bước 4. Phần mới cho trong và sau Tết (xong, chờ Lin xem ảnh)
 - Bánh trên bàn, bàn thờ dịu lại, hoa thưa đi, cây ra khỏi nhà.
+- Hoá vàng mà bàn thờ chưa lên đèn thì nhà không có gì đổi, nên mời thẳng việc kế tiếp.
+- Cây rời nhà chỉ trong cảnh ngắm phòng khách. Trên bìa và khi chơi lại việc cũ, cây vẫn còn.
 
 DỪNG: Lin xem ảnh.
 

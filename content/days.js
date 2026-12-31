@@ -63,6 +63,7 @@ const DAY=[
     n:['Gói bánh chưng','Gói bánh tét'],
     l:['Lá dong, gạo nếp, đỗ xanh, thịt mỡ.','Lá chuối, nếp, đậu xanh, thịt mỡ.'],
     x:['Vuông vắn rồi. Giờ canh nồi bánh thâu đêm.','Tròn trịa rồi. Giờ canh nồi bánh thâu đêm.'],
+    ve:['Bánh chưng chín rồi, bày lên bàn.','Bánh tét chín rồi, bày lên bàn.'],
     ch:[[50,57,60,65],[58,62,65,69]], b:[38,34]
   },
   {
@@ -128,6 +129,7 @@ const DAY=[
     n:['Hoá vàng','Đưa ông bà'],
     l:['Hết ba ngày Tết, tiễn các cụ về.','Hết ba ngày Tết, tiễn ông bà đi.'],
     x:['Các cụ đi rồi. Sang năm lại về.','Ông bà đi rồi. Sang năm lại về.'],
+    ve:'Đèn thờ dịu lại, khách cũng về bớt.',
     ch:[[50,57,60,65],[52,57,60,64]], b:[38,33]
   },
   {
@@ -135,6 +137,7 @@ const DAY=[
     n:['Quét hoa rụng','Quét bông rụng'],
     l:'Qua ba ngày Tết rồi, giờ mới được quét.',
     x:'Hết xác hoa, nhà lại là nhà ngày thường.',
+    ve:['Hoa thưa rồi, lá non nhú lên.','Bông thưa rồi, lá non nhú lên.'],
     ch:[[55,58,62,65],[55,58,60,65]], b:[31,36]
   },
   {
@@ -142,6 +145,7 @@ const DAY=[
     n:['Hạ nêu, trồng lại đào','Hạ nêu, trồng lại mai'],
     l:'Hạ cây nêu xuống là hết Tết.',
     x:['Cây khoẻ rồi. Hẹn hoa đào năm sau.','Cây khoẻ rồi. Hẹn bông mai năm sau.'],
+    ve:['Cây đào ra vườn, nhà trống một góc.','Cây mai ra vườn, nhà trống một góc.'],
     ch:[[58,62,65,70],[53,57,60,65]], b:[34,33]
   },
 ];
