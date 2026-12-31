@@ -1,13 +1,13 @@
 {
   "name": "don-nha-don-tet",
-  "version": "1.0.1",
+  "version": "2.1.1",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:mot-file": "node scripts/build.mjs --mot-file",
     "qc": "npm run build && node tests/qc.mjs",
-    "test": "npm run build && node tests/play.mjs"
+    "test": "npm run build && node tests/play.mjs tat-ca nam"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5",

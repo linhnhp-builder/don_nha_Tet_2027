@@ -1,25 +1,34 @@
 # Dọn nhà đón Tết
 
-Game 3D trên điện thoại: bảy ngày dọn nhà, từ 23 Chạp tới giao thừa.
+Game 3D trên điện thoại: mười bảy việc trước, trong và sau Tết. Chọn Tết Bắc (cây đào) hoặc Tết Nam (cây mai).
 
 ```
 npm install
 npm run build                     # ra dist/index.html, mở là chơi
 npx playwright install chromium   # chỉ lần đầu, để chạy test
-npm test                          # máy chơi hết bảy ngày
-npm run qc                        # cỡ máy, thao tác sai, lưu, mất mạng
-node tests/play.mjs 4             # chỉ thử một việc, 0 là việc đầu
+npm test                          # máy chơi hết các việc, Tết Nam
+node tests/play.mjs tat-ca bac    # máy chơi hết các việc, Tết Bắc
+npm run qc                        # cỡ máy, thao tác sai, lưu, mất mạng, hai miền
+node tests/play.mjs goi-banh bac  # chỉ thử một việc
 ```
 
 | Muốn sửa | Vào đâu | Thử lại gì |
 |---|---|---|
-| Chữ, câu nhạc | `content/days.js` | Xem nhanh |
-| Một việc nhà | `src/chores/<việc>/` | Việc đó |
-| Phòng khách, đồ đạc | `src/living-room/`, `src/art/rooms.js` | Kê nhà, quét, lau, giao thừa |
-| Đàn mỗi tối, giao thừa | `src/evening/` | Một việc bất kỳ và giao thừa |
-| Máy quay, cảm ứng, tiếng, lưu | `src/engine/` | Tất cả |
+| Chữ, thứ tự việc, câu nhạc | `content/days.js` | Xem nhanh |
+| Một việc | `src/chores/<việc>/` | Việc đó, cả hai miền |
+| Phòng khách, đồ đạc, cây đào và cây mai | `src/living-room/`, `src/art/rooms.js` | Kê nhà, quét, lau, giao thừa |
+| Sân nhà, thau lửa, lá cây | `src/san/`, `src/art/tet.js` | Tuốt lá, ông Táo, lì xì, hoá vàng, trồng cây |
+| Món ăn, bánh, người, bầu cua | `src/art/tet.js` | Việc có món đó |
+| Cây đàn (tuỳ chọn), giao thừa | `src/evening/` | Rửa bát và giao thừa |
+| Máy quay, cảm ứng, tiếng, lưu, độ nét | `src/engine/` | Tất cả |
 
-Luật: việc này không gọi mã của việc kia. Muốn biết đồ kê ở đâu thì đọc dữ liệu đã lưu.
+## Luật
+
+- Việc này không gọi mã của việc kia. Đồ dùng chung nằm ở `src/san/`, `src/living-room/`, `src/art/`.
+- Khác nhau giữa hai miền: trong `content/days.js` viết `['Bắc','Nam']`, trong mã dùng `v2('Bắc','Nam')` hoặc `VUNG.bac`.
+- Đàn là thú vui lúc rảnh, không thuộc việc Tết: chỉ mở từ lối "Phòng đàn" nhỏ trong cảnh nhà ở bìa, xong việc không mời đàn.
+- Ảnh thẻ việc ở `content/the/`. Đổi cảnh thì chụp lại: `npm run build && node scripts/anh-the.mjs && npm run build`.
+- Độ nét nằm ở đầu `src/engine/boot.js`. Máy yếu thì hạ từng nấc, không xuống dưới 1.75 điểm ảnh cho mỗi điểm màn hình.
 
 Mỗi lần sửa tạo một nhánh ngắn từ `main`, ví dụ `quet-nha/them-la-kho`. Test chạy qua thì gộp vào `main`.
 
