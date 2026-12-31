@@ -1,55 +1,139 @@
-// Bảy ngày: chữ, thứ tự và câu nhạc. Sửa ở đây không cần đụng mã.
-// viec: tên thư mục trong src/chores · phong: phòng và đèn · cau: 8 nhịp, 0 là nghỉ, số là nốt MIDI
-// nhipRieng: việc tự bật nhịp khi người chơi bắt đầu xếp
+// Mọi việc trong mùa Tết: chữ, thứ tự và câu nhạc. Sửa ở đây không cần đụng mã.
+// Chữ nào khác nhau giữa hai miền thì viết ['Bắc','Nam'], giống nhau thì viết một chuỗi.
+// id: khoá lưu tiến trình, đặt rồi thì đừng đổi · viec: tên thư mục trong src/chores · kieu: biến thể của việc đó
+// gd: truoc | trong | sau · d: số ngày ghi trên tờ giấy · ngay: ghi đầy đủ trên thẻ · phong: phòng và đèn
+// n: tên · l: câu mở đầu · x: câu lúc xong
+// cau: câu nhạc 8 nhịp, 0 là nghỉ, số là nốt MIDI. Bảy câu này là bài tập trên cây đàn.
 const BPM=84;
+const GD=[['truoc','Trước Tết'],['trong','Trong Tết'],['sau','Sau Tết']];
 const DAY=[
+  // ---------------- trước Tết
   {
-    d:23, viec:'rua-chen', phong:'bep', nhipRieng:true,
-    n:'Rửa chén',
-    l:'Tiễn ông Táo xong còn năm món.',
+    id:'tuot-la', gd:'truoc', d:'15', ngay:'Rằm tháng Chạp', viec:'tuot-la', phong:'san',
+    n:['Tuốt lá đào','Lặt lá mai'],
+    l:['Tuốt sạch lá thì hoa mới nở đúng Tết.','Lặt sạch lá thì bông mới nở đúng Tết.'],
+    x:['Nụ lộ ra rồi. Hơn hai tuần nữa là hồng cả cây.','Nụ lộ ra rồi. Hai tuần nữa là vàng cả cây.'],
+    ch:[[53,57,60,64],[50,57,60,65]], b:[41,38]
+  },
+  {
+    id:'ong-tao', gd:'truoc', d:'23', ngay:'23 tháng Chạp', viec:'ong-tao', phong:['ao','san'],
+    n:['Thả cá chép','Đưa ông Táo'],
+    l:['Ba con cá chở ba vị Táo về trời.','Bộ cò bay, ngựa chạy đưa ông Táo về trời.'],
+    x:['Thả cá thôi, túi ni lông mang về nhé.','Ông Táo đi rồi, đêm giao thừa rước về.'],
+    ch:[[58,62,65,69],[52,55,60,67]], b:[34,36]
+  },
+  {
+    id:'rua-chen', gd:'truoc', d:'23', ngay:'23 tháng Chạp', viec:'rua-chen', phong:'bep',
+    n:['Rửa bát','Rửa chén'],
+    l:['Cúng ông Táo xong còn năm món.','Cúng ông Táo xong còn năm món.'],
+    x:['Bát đĩa sạch bong, chờ cỗ Tết.','Chén dĩa sạch bong, chờ mâm cơm Tết.'],
     cau:[69,0,72,74,0,72,69,0],
     ch:[[53,57,60,64],[50,57,60,65]], b:[41,38]
   },
   {
-    d:24, viec:'don-ban', phong:'ban', nhipRieng:true,
+    id:'don-ban', gd:'truoc', d:'24', ngay:'24 tháng Chạp', viec:'don-ban', phong:'ban',
     n:'Dọn bàn làm việc',
-    l:'Sách lên kệ, giấy vụn vô sọt.',
+    l:['Sách lên giá, giấy vụn vào sọt.','Sách lên kệ, giấy vụn vô sọt.'],
+    x:'Bàn trống rồi, việc để qua Tết tính.',
     cau:[74,0,77,0,72,74,0,69],
     ch:[[58,62,65,69],[52,55,60,67]], b:[34,36]
   },
   {
-    d:25, viec:'don-giuong', phong:'giuong',
+    id:'don-giuong', gd:'truoc', d:'25', ngay:'25 tháng Chạp', viec:'don-giuong', phong:'giuong',
     n:'Dọn giường',
     l:'Tối nay mẹ về ngủ.',
+    x:['Chăn gối thơm mùi nắng.','Mền gối thơm mùi nắng.'],
     cau:[69,0,72,0,74,72,0,69],
     ch:[[50,57,60,65],[52,57,60,64]], b:[38,33]
   },
   {
-    d:26, viec:'ke-nha', phong:'nha',
+    id:'ke-nha', gd:'truoc', d:'26', ngay:'26 tháng Chạp', viec:'ke-nha', phong:'nha',
     n:'Kê lại nhà',
-    l:'Dời đồ cho có chỗ để cây mai.',
+    l:['Dời đồ cho có chỗ đặt cây đào.','Dời đồ cho có chỗ để cây mai.'],
+    x:['Có cây đào vào là thấy Tết.','Có cây mai vô là thấy Tết.'],
     cau:[74,0,77,74,72,0,69,0],
     ch:[[58,62,65,70],[53,57,60,65]], b:[34,33]
   },
   {
-    d:27, viec:'quet-nha', phong:'nha',
+    id:'goi-banh', gd:'truoc', d:'27', ngay:'27 tháng Chạp', viec:'goi-banh', phong:'chieu',
+    n:['Gói bánh chưng','Gói bánh tét'],
+    l:['Lá dong, gạo nếp, đỗ xanh, thịt mỡ.','Lá chuối, nếp, đậu xanh, thịt mỡ.'],
+    x:['Vuông vắn rồi. Giờ canh nồi bánh thâu đêm.','Tròn trịa rồi. Giờ canh nồi bánh thâu đêm.'],
+    ch:[[50,57,60,65],[58,62,65,69]], b:[38,34]
+  },
+  {
+    id:'quet-nha', gd:'truoc', d:'27', ngay:'27 tháng Chạp', viec:'quet-nha', phong:'nha',
     n:'Quét nhà',
-    l:'Quét hôm nay, mùng Một khỏi quét.',
+    l:['Quét hôm nay, mùng Một kiêng quét.','Quét hôm nay, mùng Một khỏi quét.'],
+    x:'Mùng Một mà quét là quét luôn cả lộc.',
     cau:[67,69,72,0,74,0,79,0],
     ch:[[55,58,62,65],[55,58,60,65]], b:[31,36]
   },
   {
-    d:28, viec:'lau-nha', phong:'nha',
+    id:'lau-nha', gd:'truoc', d:'28', ngay:'28 tháng Chạp', viec:'lau-nha', phong:'nha',
     n:'Lau nhà',
     l:'Lau xong, trời cũng vừa tối.',
+    x:'Sàn mát chân, đi rón rén thôi.',
     cau:[77,0,74,77,81,0,79,77],
     ch:[[50,57,60,65],[58,62,65,69]], b:[38,34]
   },
   {
-    d:29, viec:'ban-tho', phong:'tho',
+    id:'ban-tho', gd:'truoc', d:'29', ngay:'29 tháng Chạp', viec:'ban-tho', phong:'tho',
     n:'Lau bàn thờ',
-    l:'Xong việc này là rước ông bà về.',
+    l:['Xong việc này là đón các cụ về.','Xong việc này là rước ông bà về.'],
+    x:['Các cụ về ăn Tết với cả nhà.','Ông bà về ăn Tết với cả nhà.'],
     cau:[72,0,74,77,0,72,69,65],
     ch:[[58,62,65,72],[53,60,65,69]], b:[34,41]
+  },
+  // ---------------- trong Tết
+  {
+    id:'giao-thua', gd:'trong', d:'Đêm', ngay:'Đêm 29 tháng Chạp', viec:'', phong:'toi',
+    n:'Đón giao thừa',
+    l:'Tết Đinh Mùi 2027, tháng Chạp chỉ có 29 ngày.',
+    x:'',
+    ch:[[58,62,65,72],[53,60,65,69]], b:[34,41]
+  },
+  {
+    id:'li-xi', gd:'trong', d:'M1', ngay:'Mùng Một Tết', viec:'li-xi', phong:'san',
+    n:['Mừng tuổi','Lì xì'],
+    l:['Có người đến xông đất kìa.','Có người tới xông đất kìa.'],
+    x:'Chúc nhau xong rồi, vô ăn miếng mứt.',
+    ch:[[53,57,60,64],[58,62,65,69]], b:[41,34]
+  },
+  {
+    id:'mam-co', gd:'trong', d:'M2', ngay:'Mùng Hai Tết', viec:'mam-co', phong:'chieu',
+    n:['Bày mâm cỗ','Dọn mâm cơm Tết'],
+    l:['Bảy món, bày sao cho đầy mâm.','Bảy món, bày sao cho đầy mâm.'],
+    x:'Mời cả nhà ngồi vào mâm.',
+    ch:[[58,62,65,69],[53,57,60,65]], b:[34,41]
+  },
+  {
+    id:'bau-cua', gd:'trong', d:'M2', ngay:'Chiều mùng Hai', viec:'bau-cua', phong:'chieu',
+    n:'Chơi bầu cua',
+    l:'Đặt bằng kẹo, thua thì cũng được ăn.',
+    x:'Kẹo chia cho mấy đứa nhỏ hết.',
+    ch:[[50,57,60,65],[55,58,62,65]], b:[38,31]
+  },
+  // ---------------- sau Tết
+  {
+    id:'hoa-vang', gd:'sau', d:'M3', ngay:'Mùng Ba Tết', viec:'hoa-vang', phong:'san',
+    n:['Hoá vàng','Đưa ông bà'],
+    l:['Hết ba ngày Tết, tiễn các cụ về.','Hết ba ngày Tết, tiễn ông bà đi.'],
+    x:['Các cụ đi rồi. Sang năm lại về.','Ông bà đi rồi. Sang năm lại về.'],
+    ch:[[50,57,60,65],[52,57,60,64]], b:[38,33]
+  },
+  {
+    id:'quet-hoa', gd:'sau', d:'M4', ngay:'Mùng Bốn Tết', viec:'quet-nha', kieu:'hoa', phong:'nha',
+    n:['Quét hoa rụng','Quét bông rụng'],
+    l:'Qua ba ngày Tết rồi, giờ mới được quét.',
+    x:'Hết xác hoa, nhà lại là nhà ngày thường.',
+    ch:[[55,58,62,65],[55,58,60,65]], b:[31,36]
+  },
+  {
+    id:'trong-cay', gd:'sau', d:'M7', ngay:'Mùng Bảy Tết', viec:'trong-cay', phong:'san',
+    n:['Hạ nêu, trồng lại đào','Hạ nêu, trồng lại mai'],
+    l:'Hạ cây nêu xuống là hết Tết.',
+    x:['Cây khoẻ rồi. Hẹn hoa đào năm sau.','Cây khoẻ rồi. Hẹn bông mai năm sau.'],
+    ch:[[58,62,65,70],[53,57,60,65]], b:[34,33]
   },
 ];
