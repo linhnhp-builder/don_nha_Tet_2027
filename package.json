@@ -1,10 +1,12 @@
 {
   "name": "don-nha-don-tet",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:mot-file": "node scripts/build.mjs --mot-file",
+    "qc": "npm run build && node tests/qc.mjs",
     "test": "npm run build && node tests/play.mjs"
   },
   "dependencies": {

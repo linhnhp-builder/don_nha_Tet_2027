@@ -1,5 +1,5 @@
 // Gộp tất cả thành một file dist/index.html, mở là chơi.
-import fs from 'node:fs';import path from 'node:path';import{fileURLToPath}from'node:url';
+import fs from 'node:fs';import path from 'node:path';import{fileURLToPath}from'node:url';import{createHash}from'node:crypto';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),rd=f=>fs.readFileSync(path.join(root,f),'utf8');
 const VI='U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB',LA='U+0000-00FF,U+0131,U+2000-206F';
 const font=(name,pkg,w)=>[['vietnamese',VI],['latin',LA]].map(([s,u])=>`@font-face{font-family:${name};font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(root,`node_modules/@fontsource/${pkg}/files/${pkg}-${s}-${w}-normal.woff2`)).toString('base64')}) format('woff2');unicode-range:${u}}`).join('');
@@ -10,4 +10,8 @@ const game=['content/days.js','src/engine/core.js','src/living-room/index.js',..
 const put={FONTS:fonts,TEX:rd('src/art/textures.js'),WORLD:rd('src/art/kitchen-piano.js'),ROOMS:rd('src/art/rooms.js'),GAME:game};
 let html=rd('src/page.html').replace('<script src="three.min.js"></script>',()=>`<script>${rd('node_modules/three/build/three.min.js')}</script>`);
 for(const[k,v]of Object.entries(put)){if(k!=='FONTS'&&/<\/script|<!--/.test(v))throw Error(k+' chứa thẻ làm hỏng trang');html=html.replace(`/*${k}*/`,()=>v)}
-fs.mkdirSync(path.join(root,'dist'),{recursive:true});fs.writeFileSync(path.join(root,'dist/index.html'),html);console.log('dist/index.html',Math.round(Buffer.byteLength(html)/1000)+' KB,',chores.length,'việc');
+// --mot-file: bản một file, không kèm biểu tượng và chơi khi mất mạng
+const one=process.argv.includes('--mot-file'),out=path.join(root,one?'dist-mot-file':'dist');fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
+html=html.replace('<!--WEB-->\n',one?'':'<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">\n');fs.writeFileSync(path.join(out,'index.html'),html);
+if(!one)for(const f of fs.readdirSync(path.join(root,'src/web')))fs.writeFileSync(path.join(out,f),f==='sw.js'?rd('src/web/sw.js').replace('PHIENBAN',createHash('sha1').update(html).digest('hex').slice(0,10)):fs.readFileSync(path.join(root,'src/web',f)));
+console.log(path.relative(root,out)+'/index.html',Math.round(Buffer.byteLength(html)/1000)+' KB,',chores.length,'việc');
