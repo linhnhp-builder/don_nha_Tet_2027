@@ -30,6 +30,6 @@ node tests/play.mjs goi-banh bac  # chỉ thử một việc
 - Ảnh thẻ việc ở `content/the/`. Đổi cảnh thì chụp lại: `npm run build && node scripts/anh-the.mjs && npm run build`.
 - Độ nét nằm ở đầu `src/engine/boot.js`. Máy yếu thì hạ từng nấc, không xuống dưới 1.75 điểm ảnh cho mỗi điểm màn hình.
 
-Mỗi lần sửa tạo một nhánh ngắn từ `main`, ví dụ `quet-nha/them-la-kho`. Test chạy qua thì gộp vào `main`.
+Mỗi lần sửa tạo một nhánh ngắn từ `main`, ví dụ `quet-nha/them-la-kho`. Test chạy qua thì báo Lin; gộp vào `main` là việc của Lin, vì `main` tự lên web.
 
 Web: Cloudflare Pages tự build từ `main` bằng `npm run build`, lấy thư mục `dist`. Đang chặn công cụ tìm kiếm trong `src/web/_headers`, bỏ dòng `X-Robots-Tag` khi ra mắt.
