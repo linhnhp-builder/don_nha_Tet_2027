@@ -1,7 +1,7 @@
 // ================= mùng Bảy: hạ nêu, trồng lại cây ra vườn
 function plant(){
-  const g=TET.san({neu:true}),w=p=>p.clone().add(g.position),NEU=O.neu,k=new T.Group,H=2.5,tree=RM.cay(H,LOW?170:220,21,.09),pot=TET.chau(.55,.75),cay=new T.Group,DAT=V(.75,.02,2.5),CH=V(-1.55,0,1.6);
-  let bc='neu',on=false,last=null,p0=null,ha=0,dao=0,lap=0,tuoi=0,end=false;tree.userData.bloom(.42);
+  const g=TET.san({neu:true}),w=p=>p.clone().add(g.position),NEU=O.neu,k=new T.Group,H=2.5,tree=RM.cay(H,LOW?340:460,21,.085,{laNon:false}),pot=TET.chau(.55,.75),cay=new T.Group,DAT=V(.75,.02,2.5),CH=V(-1.55,0,1.6);
+  let bc='neu',on=false,last=null,p0=null,ha=0,dao=0,lap=0,tuoi=0,end=false;tree.userData.bloom(.42,true);
   // luống đất, hố, đống đất
   const datM=std({color:'#6b4730',roughness:1,map:TET.gaoT()}),luong=mesh(new T.CylinderGeometry(1.45,1.6,.12,40),datM,[DAT.x,.04,DAT.z],{to:g});luong.scale.z=.8;const co=std({color:'#6f9a44',roughness:.9,side:T.DoubleSide}),bo=new T.Group;for(let i=0;i<54;i++){const a=i/54*TAU,r=1.52+Math.sin(i*5)*.09,q=mesh(new T.ConeGeometry(.035,.3+Math.sin(i*3)*.1,4),co,[DAT.x+Math.cos(a)*r,.14,DAT.z+Math.sin(a)*r*.8],{to:bo});q.rotation.set(Math.sin(a)*.4,0,-Math.cos(a)*.4)}g.add(RM.fuse(bo));
   const ho=mesh(new T.CircleGeometry(.62,36),new T.MeshBasicMaterial({map:W.tex((()=>{const[c,x]=TX.cv(128),q=x.createRadialGradient(64,64,6,64,64,63);q.addColorStop(0,'#1a0e08');q.addColorStop(.72,'#2e1a0f');q.addColorStop(1,'#4a2f1e');x.fillStyle=q;x.fillRect(0,0,128,128);return c})())}),[DAT.x,.106,DAT.z],{to:g,c:0,r:0});ho.rotation.x=-Math.PI/2;ho.scale.setScalar(.001);
@@ -17,7 +17,7 @@ function plant(){
     rest(it){it.busy=true;lerpPose(it.o,it.p0,quat(0,0,0),1,.3,()=>{it.busy=false;S.goc(.5)})},
     put(it){it.lock=true;S.goc(.9);S.xao(2);buzz(18);ping(.7);bc='lap';go.visible=true;xeng.visible=false;say(v2('Xoa tay vun đất vào gốc','Xoa tay vun đất vô gốc'));ghost(w(V(DAT.x+.9,.5,DAT.z+.4)),w(V(DAT.x-.7,.5,DAT.z+.5)),.5);tw(.5,e=>{pot.position.x=CH.x-e*2.6;pot.rotation.y=e*2})}});
   function haXong(){bc='cho';S.chuong();S.goc(1);buzz([20,40,20]);say('');wait(.9,()=>{const y=NEU.position.y;tw(.7,e=>{NEU.position.z=-.9-e*.6;NEU.position.y=y+e*.1},()=>{});look('dat');wait(.8,()=>{bc='dao';xeng.visible=true;xeng.position.set(DAT.x,1,DAT.z+.4);say('Vuốt xuống luống đất để đào hố');ghost(w(V(DAT.x,1.3,DAT.z-.2)),w(V(DAT.x,.3,DAT.z+.5)),.5)})})}
-  function nay(){end=true;bc='xong';ghost();say('');binh.visible=false;look('datxa');S.su(72,.5);const n0=.42,s0=W.sun.position.x;tw(3.2,e=>{tree.userData.bloom(n0*(1-ez(Math.min(1,e*1.5))));L.forEach((a,i)=>{const t0=(i/L.length)*.6;dat(i,ez(cl((e-t0)/.35,0,1)))});cay.scale.setScalar(1+.12*ez(e));W.sun.position.x=s0+Math.sin(e*Math.PI*2)*5;shadowDirty=2},()=>finish());
+  function nay(){end=true;bc='xong';ghost();say('');binh.visible=false;look('datxa');S.su(72,.5);const n0=.42,s0=W.sun.position.x;tw(3.2,e=>{tree.userData.bloom(n0*(1-ez(Math.min(1,e*1.5))),true);L.forEach((a,i)=>{const t0=(i/L.length)*.6;dat(i,ez(cl((e-t0)/.35,0,1)))});cay.scale.setScalar(1+.12*ez(e));W.sun.position.x=s0+Math.sin(e*Math.PI*2)*5;shadowDirty=2},()=>finish());
     for(let i=0;i<34;i++)wait(Math.random()*1.8,()=>{const t=tree.userData.tips[Math.random()*tree.userData.tips.length|0],q=new T.Mesh(canhG,canhM[VUNG.v]??=std({color:VUNG.bac?'#ff9dbb':'#ffc928',emissive:VUNG.bac?'#a02a50':'#a86000',emissiveIntensity:.3,side:T.DoubleSide})),p=t.clone().add(V(DAT.x,.1,DAT.z));q.position.copy(p);g.add(q);rung.push(q);tw(1.6,e=>{q.position.set(p.x+Math.sin(e*7+i)*.25,p.y*(1-e)+.14,p.z+e*.7);q.rotation.set(e*6,i,e*4)})})}
   const canhG=new T.CircleGeometry(.085,8),canhM={},rung=[];
   look('neu',true);
@@ -32,5 +32,5 @@ function plant(){
     tick(dt,t){dr.tick(dt);if(NEU.userData.co)NEU.userData.co.rotation.y=Math.sin(t*2)*.3;if(xeng.visible){if(xeng.userData.g)xeng.position.lerp(xeng.userData.g,Math.min(1,dt*20));xeng.rotation.x=.35;xeng.rotation.z=Math.sin(xeng.position.y*3)*.14}
       if(bc==='tuoi'){let g1=V(1.9,1.5,3),r=0;if(on&&p0){const h=onZ(p0,DAT.z+.3),x=cl(h.x-g.position.x,-1.6,2.4);g1=V(x+.7,cl(h.y,1.1,2),DAT.z+.3);if(Math.abs(x-DAT.x)<1.15){r=.75;tuoi=Math.min(1,tuoi+dt/2.2);if(Math.random()<dt*2.4)S.nuoc(.35);for(let i=0;i<2;i++){const q=spr(.07+Math.random()*.05,.9);q.material.color.set('#bfe6f2');q.position.copy(w(binh.position)).add(V(-.72+(Math.random()-.5)*.16,.2,(Math.random()-.5)*.16));q.userData.v=V(-.35,-.6,0);q.userData.g=6;q.userData.f=1.7;scene.add(q);bits.push(q)}datM.color.lerp(new T.Color('#4a2e1c'),dt*.8);if(tuoi>=1&&!end)nay()}}binh.position.lerp(g1,Math.min(1,dt*12));binh.rotation.z+=(r-binh.rotation.z)*Math.min(1,dt*9)}
       showMarks(dr.cur?[{id:'ho',p:w(V(DAT.x,.5,DAT.z)),z:2}]:null,dr.near?.id)},
-    leave(){NEU.position.set(-2.75,0,-.9);NEU.rotation.z=0;NEU.userData.treo.rotation.z=0;g.remove(luong,bo,ho,dong,go,cay,pot,xeng,binh,...rung)}}}
+    leave(){NEU.position.set(-2.75,0,-.9);NEU.rotation.z=0;NEU.userData.treo.rotation.z=0;tree.userData.bo();g.remove(luong,bo,ho,dong,go,cay,pot,xeng,binh,...rung)}}}
 CHORE['trong-cay']=plant;

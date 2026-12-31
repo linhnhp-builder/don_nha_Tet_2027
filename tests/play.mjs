@@ -30,6 +30,9 @@ Object.assign(A,{
 const lua=async n=>{const N=await Q(()=>G.CH.T.items.length);for(let k=0;k<N;k++){const c=await S3(0,1.5,1.7);await p.drag(await vat(k),[c[0],c[1]+46],8);await p.step(1);if(!k)await anh(n+'-chay');await p.step(1.1);if(await Q(()=>G.CH.T.stage)===1){await anh(n+'-quat');const a=await S3(-1.5,1.2,3.1),b=await S3(1.5,1.2,3.1);for(let i=0;i<8&&await Q(()=>G.CH.T.stage)===1;i++)await p.drag(i%2?b:a,i%2?a:b,6);await p.step(.4);console.log('  quạt xong',await Q(()=>G.CH.T.stage))}}await p.step(1.2);await anh(n+'-bay');await p.step(4)};
 const IDS=await Q(()=>G.DAY.map(d=>d.id));
 for(const k of WHICH==='tat-ca'?IDS:WHICH.split(',')){await Q(k=>G.vao(G.idx(k)),k);await p.step(2.2);console.log('việc',k,'|',await p.hint());await A[k]();const s=await p.st(),xong=await Q(k=>!!G.sv().done[k],k);console.log('  →',s,xong?'':'HỎNG: chưa xong');if(!xong){bad++;await anh(k+'-HONG');continue}await p.step(.6);await anh(k+'-xong');
+ // việc làm nhà đổi khác thì phải về phòng khách trước khi mời việc kế
+ const xem=await Q(k=>G.coXem(k),k);if(xem){for(let i=0;i<24&&await Q(()=>G.st!=='ngam'||document.getElementById('go').hidden);i++)await p.step(.5);console.log('  về phòng khách |',await p.hint(),'|',await Q(()=>document.getElementById('go').textContent));await anh(k+'-ve');if(await p.st()!=='ngam'){bad++;console.log('  HỎNG: xong việc chưa về phòng khách')}}
+
  // đàn không thuộc việc Tết: xong việc chỉ có nút việc kế tiếp
  const n=await Q(()=>[document.getElementById('go').hidden,document.getElementById('go2').hidden,document.getElementById('go2').textContent]);if(n[0]||!n[1]){bad++;console.log('  HỎNG: nút sau khi xong',n)}}
 console.log('lỗi',p.errs.length,await Q(()=>JSON.stringify(G.sv())));if(p.errs.length||bad)process.exitCode=1;await p.b.close();

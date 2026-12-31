@@ -2,9 +2,11 @@
 // Chữ nào khác nhau giữa hai miền thì viết ['Bắc','Nam'], giống nhau thì viết một chuỗi.
 // id: khoá lưu tiến trình, đặt rồi thì đừng đổi · viec: tên thư mục trong src/chores · kieu: biến thể của việc đó
 // gd: truoc | trong | sau · d: số ngày ghi trên tờ giấy · ngay: ghi đầy đủ trên thẻ · phong: phòng và đèn
-// n: tên · l: câu mở đầu · x: câu lúc xong
+// n: tên · l: câu mở đầu · x: câu lúc xong · ve: câu khi về ngắm phòng khách, chỉ có ở việc làm nhà đổi khác
 // cau: câu nhạc 8 nhịp, 0 là nghỉ, số là nốt MIDI. Bảy câu này là bài tập trên cây đàn.
 const BPM=84;
+// tên nhà gợi ý lúc treo biển, người chơi gõ tên khác cũng được. Biển luôn viết "Nhà" ở trước
+const TEN_NHA={bac:['Bà Nội','Mẹ Hương','Bác Cả','Cô Hoa','Cậu Út','Mình'],nam:['Má Hường','Ngoại','Út Lan','Cô Ba','Chú Bảy','Mình']};
 const GD=[['truoc','Trước Tết'],['trong','Trong Tết'],['sau','Sau Tết']];
 const DAY=[
   // ---------------- trước Tết
@@ -20,6 +22,7 @@ const DAY=[
     n:['Thả cá chép','Đưa ông Táo'],
     l:['Ba con cá chở ba vị Táo về trời.','Bộ cò bay, ngựa chạy đưa ông Táo về trời.'],
     x:['Thả cá thôi, túi ni lông mang về nhé.','Ông Táo đi rồi, đêm giao thừa rước về.'],
+    ve:'Treo lịch bloc, đếm từng ngày tới Tết.',
     ch:[[58,62,65,69],[52,55,60,67]], b:[34,36]
   },
   {
@@ -35,6 +38,7 @@ const DAY=[
     n:'Dọn bàn làm việc',
     l:['Sách lên giá, giấy vụn vào sọt.','Sách lên kệ, giấy vụn vô sọt.'],
     x:'Bàn trống rồi, việc để qua Tết tính.',
+    ve:['Câu đối đỏ lên tường rồi.','Liễn đỏ lên tường rồi.'],
     cau:[74,0,77,0,72,74,0,69],
     ch:[[58,62,65,69],[52,55,60,67]], b:[34,36]
   },
@@ -43,6 +47,7 @@ const DAY=[
     n:'Dọn giường',
     l:'Tối nay mẹ về ngủ.',
     x:['Chăn gối thơm mùi nắng.','Mền gối thơm mùi nắng.'],
+    ve:'Mẹ về tới rồi!',
     cau:[69,0,72,0,74,72,0,69],
     ch:[[50,57,60,65],[52,57,60,64]], b:[38,33]
   },
@@ -51,6 +56,7 @@ const DAY=[
     n:'Kê lại nhà',
     l:['Dời đồ cho có chỗ đặt cây đào.','Dời đồ cho có chỗ để cây mai.'],
     x:['Có cây đào vào là thấy Tết.','Có cây mai vô là thấy Tết.'],
+    ve:['Cây đào vào nhà, hoa bắt đầu nở.','Cây mai vô nhà, bông bắt đầu nở.'],
     cau:[74,0,77,74,72,0,69,0],
     ch:[[58,62,65,70],[53,57,60,65]], b:[34,33]
   },
@@ -59,6 +65,7 @@ const DAY=[
     n:['Gói bánh chưng','Gói bánh tét'],
     l:['Lá dong, gạo nếp, đỗ xanh, thịt mỡ.','Lá chuối, nếp, đậu xanh, thịt mỡ.'],
     x:['Vuông vắn rồi. Giờ canh nồi bánh thâu đêm.','Tròn trịa rồi. Giờ canh nồi bánh thâu đêm.'],
+    ve:['Bánh chưng chín rồi, bày lên bàn.','Bánh tét chín rồi, bày lên bàn.'],
     ch:[[50,57,60,65],[58,62,65,69]], b:[38,34]
   },
   {
@@ -66,6 +73,7 @@ const DAY=[
     n:'Quét nhà',
     l:['Quét hôm nay, mùng Một kiêng quét.','Quét hôm nay, mùng Một khỏi quét.'],
     x:'Mùng Một mà quét là quét luôn cả lộc.',
+    ve:['Hết bụi, chiều xuống tới hiên rồi.','Hết bụi, nắng chiều vô tới sàn.'],
     cau:[67,69,72,0,74,0,79,0],
     ch:[[55,58,62,65],[55,58,60,65]], b:[31,36]
   },
@@ -74,6 +82,7 @@ const DAY=[
     n:'Lau nhà',
     l:'Lau xong, trời cũng vừa tối.',
     x:'Sàn mát chân, đi rón rén thôi.',
+    ve:'Nhà lên đèn, sàn bóng loáng.',
     cau:[77,0,74,77,81,0,79,77],
     ch:[[50,57,60,65],[58,62,65,69]], b:[38,34]
   },
@@ -82,6 +91,7 @@ const DAY=[
     n:'Lau bàn thờ',
     l:['Xong việc này là đón các cụ về.','Xong việc này là rước ông bà về.'],
     x:['Các cụ về ăn Tết với cả nhà.','Ông bà về ăn Tết với cả nhà.'],
+    ve:'Bàn thờ sáng đèn, cả nhà về đủ.',
     cau:[72,0,74,77,0,72,69,65],
     ch:[[58,62,65,72],[53,60,65,69]], b:[34,41]
   },
@@ -98,6 +108,7 @@ const DAY=[
     n:['Mừng tuổi','Lì xì'],
     l:['Có người đến xông đất kìa.','Có người tới xông đất kìa.'],
     x:'Chúc nhau xong rồi, vô ăn miếng mứt.',
+    ve:['Mừng tuổi xong, lộc treo đầy cành.','Lì xì xong, lộc treo đầy cành.'],
     ch:[[53,57,60,64],[58,62,65,69]], b:[41,34]
   },
   {
@@ -120,6 +131,7 @@ const DAY=[
     n:['Hoá vàng','Đưa ông bà'],
     l:['Hết ba ngày Tết, tiễn các cụ về.','Hết ba ngày Tết, tiễn ông bà đi.'],
     x:['Các cụ đi rồi. Sang năm lại về.','Ông bà đi rồi. Sang năm lại về.'],
+    ve:'Đèn thờ dịu lại, khách cũng về bớt.',
     ch:[[50,57,60,65],[52,57,60,64]], b:[38,33]
   },
   {
@@ -127,6 +139,7 @@ const DAY=[
     n:['Quét hoa rụng','Quét bông rụng'],
     l:'Qua ba ngày Tết rồi, giờ mới được quét.',
     x:'Hết xác hoa, nhà lại là nhà ngày thường.',
+    ve:['Hoa thưa rồi, lá non nhú lên.','Bông thưa rồi, lá non nhú lên.'],
     ch:[[55,58,62,65],[55,58,60,65]], b:[31,36]
   },
   {
@@ -134,6 +147,7 @@ const DAY=[
     n:['Hạ nêu, trồng lại đào','Hạ nêu, trồng lại mai'],
     l:'Hạ cây nêu xuống là hết Tết.',
     x:['Cây khoẻ rồi. Hẹn hoa đào năm sau.','Cây khoẻ rồi. Hẹn bông mai năm sau.'],
+    ve:['Cây đào ra vườn, nhà trống một góc.','Cây mai ra vườn, nhà trống một góc.'],
     ch:[[58,62,65,70],[53,57,60,65]], b:[34,33]
   },
 ];
