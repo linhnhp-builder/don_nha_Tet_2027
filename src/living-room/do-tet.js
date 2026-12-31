@@ -27,7 +27,7 @@ const san=k=>{O.floorM.roughness=.34-.19*k;O.floorM.envMapIntensity=.5+.4*k},no=
 const sangTho=k=>{TET.tho.material.opacity=.42*k;if(rig==='toi')return;orbL.color.set('#ff6a1e');orbL.distance=9;orbL.position.set(160+RW/2+1.3,2.8,-.9);orbL.intensity=9*k};
 const denBan=k=>{if(!TET.g)return;TET.chup.emissiveIntensity=1.5*k;TET.quang.material.opacity=.5*k;TET.quang.visible=k>0};
 // bo: coi như việc ngày đó chưa xong, để diễn cảnh món mới hiện ra
-const co=(d,bo)=>!!sv.done[d]&&d!==bo,denPhong=bo=>co(28,bo)?'den':co(27,bo)?'chieu':'nha',coBui=bo=>!co(27,bo)&&!co(28,bo);
+const co=(d,bo)=>!!sv.done[d]&&d!==bo,denPhong=bo=>co(28,bo)?'den':co(27,bo)?'chieu':co(26,bo)?'sang':'nha',coBui=bo=>!co(27,bo)&&!co(28,bo);
 function bayTet(cua,bo){const ds=DAY.map(d=>d.d).filter(d=>co(d,bo));TET.lich.visible=co(23,bo);doLich(ds.length?Math.max(...ds):23);TET.lien.forEach(q=>{q.visible=co(24,bo);q.scale.y=1});TET.cua.visible=cua;TET.me.visible=TET.gio.visible=co(25,bo);TET.them.visible=co(29,bo);for(const o of[TET.lich,TET.me,TET.gio,TET.them]){o.scale.setScalar(1)}TET.bui.visible=cua&&coBui(bo);TET.bui.material.opacity=1;no(NO[co(29,bo)?2:co(26,bo)?1:0]);san(co(28,bo)?1:0);TET.tho.material.opacity=co(29,bo)?.42:0}
 // ================= mỗi tối, đàn xong thì về ngắm phòng khách, món mới của hôm nay hiện ra
 let moi=0;
