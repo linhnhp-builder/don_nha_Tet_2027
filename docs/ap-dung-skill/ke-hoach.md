@@ -65,18 +65,23 @@ DỪNG: gửi ảnh từng việc, Bắc và Nam cạnh nhau.
 
 DỪNG: Lin xem ảnh và chơi thử trên điện thoại. Bản mới vẽ nét hơn bản cũ nên máy phải làm nhiều hơn, cần thử máy thật.
 
-## Bước 4. Phần mới cho trong và sau Tết (xong, chờ Lin xem ảnh)
+## Bước 4. Phần mới cho trong và sau Tết (xong, Lin đã duyệt)
 - Bánh trên bàn, bàn thờ dịu lại, hoa thưa đi, cây ra khỏi nhà.
 - Hoá vàng mà bàn thờ chưa lên đèn thì nhà không có gì đổi, nên mời thẳng việc kế tiếp.
 - Cây rời nhà chỉ trong cảnh ngắm phòng khách. Trên bìa và khi chơi lại việc cũ, cây vẫn còn.
 
 DỪNG: Lin xem ảnh.
 
-## Bước 5. Kiểm tra cuối
+## Bước 5. Kiểm tra cuối (xong)
 - Chụp lại ảnh thẻ việc: `npm run build && node scripts/anh-the.mjs && npm run build`.
 - Test cả hai miền: `node tests/play.mjs tat-ca nam`, `node tests/play.mjs tat-ca bac`, `npm run qc`.
 - Báo các file đã đổi và rủi ro còn lại.
 - Không gộp vào `main`: gộp là Cloudflare tự build bản web, việc này Lin tự làm.
+
+Kết quả:
+- 17 việc ở cả hai miền chơi hết, không lỗi. QC 105/105.
+- Phòng khách nặng hơn `main`: cảnh kê nhà từ 45 lên 77 lượt vẽ, số tam giác từ 95 lên 162 nghìn (Nam), từ 114 lên 201 nghìn (Bắc). Cảnh bàn thờ không đổi. Chưa đo trên điện thoại thật.
+- Bản lưu cũ dùng tiếp được, cấu trúc lưu không đổi.
 
 ## Để sau, nhánh riêng
 - Làm hình cho sân, bếp, chiếu bánh theo cùng cách với phòng khách.
