@@ -18,6 +18,7 @@ node tests/play.mjs 4             # chỉ thử một việc, 0 là việc đầ
 | Phòng khách, đồ đạc | `src/living-room/`, `src/art/rooms.js` | Kê nhà, quét, lau, giao thừa |
 | Đàn mỗi tối, giao thừa | `src/evening/` | Một việc bất kỳ và giao thừa |
 | Máy quay, cảm ứng, tiếng, lưu | `src/engine/` | Tất cả |
+| Nâng hình và flow bằng skill | `docs/ap-dung-skill/` | Theo kế hoạch trong đó |
 
 Luật: việc này không gọi mã của việc kia. Muốn biết đồ kê ở đâu thì đọc dữ liệu đã lưu.
 
