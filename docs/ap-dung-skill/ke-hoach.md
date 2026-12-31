@@ -49,7 +49,7 @@ Việc ghi "không đổi" thì mời thẳng việc kế tiếp, không dừng 
 - Sửa README của `main`: câu "Test chạy qua thì gộp vào main" thành "gộp là việc của Lin".
 - Chụp phòng khách, bìa, sân của cả hai miền để so trước và sau.
 
-## Bước 2. Chuyển flow sang bản mới (xong, chờ Lin xem ảnh)
+## Bước 2. Chuyển flow sang bản mới (xong, Lin đã duyệt)
 - Đã chạy với 8 việc: ong-tao, don-ban, don-giuong, ke-nha, quet-nha, lau-nha, ban-tho, li-xi. Bốn việc ghi "mới" trong bảng làm ở Bước 4.
 - Từ mùng Một, phòng khách sáng trở lại. Đèn miền Bắc mới là bộ số đầu tiên, chỉnh kỹ ở Bước 3.
 - Về ngắm phòng khách, và các thay đổi có sẵn trong bảng trên, tính theo `sv.done[id]`.
@@ -59,7 +59,7 @@ Việc ghi "không đổi" thì mời thẳng việc kế tiếp, không dừng 
 DỪNG: gửi ảnh từng việc, Bắc và Nam cạnh nhau.
 
 ## Bước 3. Chuyển hình sang bản mới, mỗi mục một commit
-1. Cây đào và cây mai ở phòng khách, sân, bìa.
+1. Cây đào và cây mai ở phòng khách, sân, bìa (xong).
 2. Đèn 26, 27, 28 cho từng miền.
 3. Sàn, gỗ, tường và bóng ở chân đồ.
 

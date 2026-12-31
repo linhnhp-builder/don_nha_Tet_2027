@@ -146,7 +146,7 @@ L.chieu=()=>{const g=room('chieu',280);pl(30,24,std({map:tex(TX.tile2(),{rep:[17
   const go=std({map:tex(TX.wood(8,'#7a3a20','#4a1f10'),{rep:[6,1]}),roughness:.55});
   mesh(B(22,3.6,.3),std({map:nhe(tex(TX.wallp('#e3c78f','176,132,70','250,232,190',23),{rep:[5,1]})),roughness:.95}),[0,1.8,-5.45],{to:g});
   mesh(rbox(22,.42,.2,.05),go,[0,.21,-5.24],{to:g});mesh(rbox(22,.14,.14,.04),go,[0,.9,-5.25],{to:g});
-  const hoaM={};for(const bac of[1,0]){const q=G();for(const s of[-1,1]){mesh(lathe([[.001,0],[.28,0],[.46,.4],[.48,.62],[.3,.98],[.24,1.12],[.3,1.2],[.001,1.2]],24),std({color:bac?'#2c55ad':'#2f7d5a',roughness:.25}),[s*2.25,0,-4.7],{to:q});const c=cay(1.9,70,s>0?5:11,.06,!!bac);c.position.set(s*2.25,1.05,-4.7);c.userData.bloom?.(1);q.add(c)}g.add(q);hoaM[bac]=q}
+  const hoaM={};for(const bac of[1,0]){const q=G();for(const s of[-1,1]){mesh(lathe([[.001,0],[.28,0],[.46,.4],[.48,.62],[.3,.98],[.24,1.12],[.3,1.2],[.001,1.2]],24),std({color:bac?'#2c55ad':'#2f7d5a',roughness:.25}),[s*2.25,0,-4.7],{to:q});const c=cay(1.75,LOW?110:150,s>0?5:11,.05,{bac:!!bac,canhBinh:true});c.position.set(s*2.25,1.05,-4.7);c.userData.bloom?.(1);q.add(c)}g.add(q);hoaM[bac]=q}
   nhip.add(()=>{hoaM[1].visible=VUNG.bac;hoaM[0].visible=!VUNG.bac});
   const goi=std({color:'#b8324f',roughness:.85}),vien=std({color:'#e6b84a',roughness:.6});for(const[x,z,a]of[[-3.55,-2.4,.3],[3.6,1.2,-.25]]){const q=G();mesh(rbox(1.15,.34,1.15,.16),goi,[0,.17,0],{to:q});mesh(new T.TorusGeometry(.3,.035,8,26),vien,[0,.35,0],{to:q}).rotation.x=Math.PI/2;q.position.set(x,0,z);q.rotation.y=a;g.add(q)}
   return g};

@@ -18,6 +18,7 @@ node tests/play.mjs goi-banh bac  # chỉ thử một việc
 | Một việc | `src/chores/<việc>/` | Việc đó, cả hai miền |
 | Phòng khách, đồ đạc, cây đào và cây mai | `src/living-room/`, `src/art/rooms.js` | Kê nhà, quét, lau, giao thừa |
 | Món Tết hiện trong phòng khách sau mỗi việc, cảnh về ngắm nhà | `src/living-room/do-tet.js` | `node tests/qc.mjs phong` |
+| Cây đào, cây mai, cành cắm bình | `src/art/cay.js` | Phòng khách, tuốt lá, trồng cây, bàn thờ, đàn |
 | Sân nhà, thau lửa, lá cây | `src/san/`, `src/art/tet.js` | Tuốt lá, ông Táo, lì xì, hoá vàng, trồng cây |
 | Món ăn, bánh, người, bầu cua | `src/art/tet.js` | Việc có món đó |
 | Cây đàn (tuỳ chọn), giao thừa | `src/evening/` | Rửa bát và giao thừa |
