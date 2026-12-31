@@ -38,7 +38,7 @@ const ngayLich=bo=>{const d=DAY.filter(q=>daXong(q.id,bo)).pop()?.d||'23';return
 const doLich=bo=>{const[n,th]=ngayLich(bo),m=PK.lichM;if(PK.so===n)return;PK.so=n;m.map.image=veLich(n,th);m.map.needsUpdate=true};
 const sanBong=k=>{O.floorM.roughness=.44-.17*k;O.floorM.envMapIntensity=.5+.45*k},noHoa=(k,tan)=>{LV.o.mai.userData.tree.userData.bloom(k,tan);PK.canh.userData.bloom(k,tan)},NO=[.34,.78,1];
 // ánh đèn thờ, ban ngày thì nhạt đi một nửa: dùng lại đèn điểm có sẵn, không thêm đèn mới cho điện thoại
-const sangTho=k=>{if(!RIG[rig].eve)k*=.5;PK.tho.material.opacity=.42*k;if(rig==='toi')return;orbL.color.set('#ff6a1e');orbL.distance=9;orbL.position.set(160+RW/2+1.3,2.8,-.9);orbL.intensity=PK.lua=9*k};
+const sangTho=k=>{if(!RIG[rig].eve)k*=.5;PK.tho.material.opacity=.42*k;if(rig==='toi')return;orbL.color.set('#ff6a1e');orbL.distance=9;orbL.position.set(160+RW/2+1.3,2.8,-.9);orbL.intensity=PK.lua=9*k;if(k>0)orbL.visible=true};
 const denBan=k=>{if(!PK.g)return;PK.chup.emissiveIntensity=1.5*k;PK.quang.material.opacity=.5*k;PK.quang.visible=k>0};
 // bo: coi như việc đó chưa xong, để diễn cảnh món mới hiện ra
 const daXong=(id,bo)=>!!sv.done[id]&&id!==bo,coBui=bo=>!['quet-nha','lau-nha','quet-hoa'].some(id=>daXong(id,bo));
@@ -76,6 +76,6 @@ function dien(id){const a=denPhong(id),b=rig=denPhong();doLich();
  if(coBui(id)&&!coBui()){tw(1.2,e=>PK.bui.material.opacity=1-e,()=>PK.bui.visible=false);S.choi(2,now(),1)}
  if(id==='lau-nha'){tw(1.6,e=>sanBong(ez(e)));wait(.8,()=>{S.cham();buzz(12);ping(.7)})}
  if(a!==b)tw(1.6,e=>datDen(tronDen(a,b,ez(e))))}
-function ngam(){if(busy)return;fade(()=>{const m=viecMoi;viecMoi='';leave();living(true,m);light(denPhong(m));sangTho(mucTho(m));if(vangCay(m)){const p=LV.o.mai.position;LV.o.mai.visible=false;PK.vet.position.copy(p);PK.vet.visible=true}look('ngam',true);st='ngam';
+function ngam(){if(busy)return;fade(()=>{const m=viecMoi;viecMoi='';leave();living(true,m);light(denPhong(m));sangTho(mucTho(m));if(vangCay(m)){const p=LV.o.mai.position;LV.o.mai.visible=false;PK.vet.position.copy(p);PK.vet.visible=true}look('ngam',true);st='ngam';denDiem(RIG[rig].lamp||RIG[denPhong()].lamp,mucTho(m)>0||mucTho()>0);
   CH={live:1,tick(dt,t){const s=Math.sin(t*.9)*.012;LV.o.mai.userData.tree.rotation.z=s;PK.canh.rotation.z=-s*1.3;if(orbL.intensity>0&&!tws.length)orbL.intensity=PK.lua*(1+.07*Math.sin(t*9)+.05*Math.sin(t*14.3))},leave(){LV.o.mai.userData.tree.rotation.z=PK.canh.rotation.z=0;PK.roi.splice(0).forEach(q=>scene.remove(q))}};
   if(XEM[m])wait(.5,()=>{SHOT.xem=XEM[m]();look('xem')});wait(1.1,()=>{say(tx(D.ve));dien(m)});wait(3.5,()=>look('ngam'));wait(4.1,moiTiep)})}

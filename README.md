@@ -34,7 +34,8 @@ node tests/play.mjs goi-banh bac  # chỉ thử một việc
 - Mở game là đứng ngoài phố, chạm vào nhà mình thì vào danh sách việc. Tên nhà người chơi đặt nằm ở `sv.ten` (không có chữ "Nhà" ở trước), gợi ý tên ở `TEN_NHA` trong `content/days.js`. Bản lưu cũ chưa có tên thì được hỏi một lần.
 - Nhà ngoài phố đổi theo việc đã làm: bảng `monPho` trong `src/engine/pho.js`.
 - Ảnh thẻ việc ở `content/the/`. Đổi cảnh thì chụp lại: `npm run build && node scripts/anh-the.mjs && npm run build`.
-- Độ nét nằm ở đầu `src/engine/boot.js`. Máy yếu thì hạ từng nấc, không xuống dưới 1.75 điểm ảnh cho mỗi điểm màn hình.
+- Độ nét và nhịp vẽ nằm ở `src/engine/muot.js`. Lúc mở, game đo máy rồi chọn nấc nét vừa sức, không xuống dưới 1.75 điểm ảnh cho mỗi điểm màn hình. Máy vẫn không kịp thì giữ đều 30 hình mỗi giây. Sửa xong chạy `node tests/qc.mjs muot`.
+- Xem máy chạy bao nhiêu hình mỗi giây: chạm năm lần liền vào tên game.
 
 Mỗi lần sửa tạo một nhánh ngắn từ `main`, ví dụ `quet-nha/them-la-kho`. Test chạy qua thì báo Lin; gộp vào `main` là việc của Lin, vì `main` tự lên web.
 
