@@ -19,7 +19,7 @@ function dungTet(g){if(PK.g)return;const n=PK.g=new T.Group;g.add(n);nocDan();
  PK.lich=go(.7,1,[2.26,3.9,-4.37],veLich(23));PK.lichM=PK.lich.children[0].material;mesh(new T.CylinderGeometry(.03,.03,.05,10),W.mat.brass,[0,.03,0],{to:PK.lich}).rotation.x=Math.PI/2;
  PK.lien=LIEN.map((c,i)=>{const q=go(.47,2.25,[i?3.0:-3.02,3.55,-4.37],veLien(c)),k=mat3();for(const y of[0,-2.25]){const e=mesh(new T.CylinderGeometry(.034,.034,.56,10),k,[0,y,.02],{to:q});e.rotation.z=Math.PI/2}return q});
  // đồ ở cửa: ẩn khi đang quét, đang lau
- const c=PK.cua=new T.Group;c.position.y=-.1;n.add(c);PK.me=dep([[-1.3,5.02,.12,MAU_DEP.me]]);PK.gio=gioMe();PK.gio.position.set(1.2,0,4.98);PK.gio.rotation.y=-.3;c.add(PK.me,PK.gio);const K=MAU_DEP.khac;PK.them=dep([[-2.02,5.06,-.1,K[0],1.16],[1.83,4.95,.2,K[1],1,.1],[2.36,4.96,-.2,K[2],.68,.2]]);c.add(PK.them);
+ const c=PK.cua=new T.Group;c.position.y=-.1;n.add(c);PK.me=dep([[-1.3,5.02,.12,MAU_DEP.me]]);PK.gio=gioMe();PK.gio.position.set(1.2,0,4.98);PK.gio.rotation.y=-.3;c.add(PK.me,PK.gio);RM.bong([[0,0,1.05,.8,.62]],PK.gio).position.y=.012;RM.bong([[-1.3,5.02,.8,.82,.4]],PK.me).position.y=.008;const K=MAU_DEP.khac;PK.them=dep([[-2.02,5.06,-.1,K[0],1.16],[1.83,4.95,.2,K[1],1,.1],[2.36,4.96,-.2,K[2],.68,.2]]);c.add(PK.them);RM.bong([[-2.02,5.06,.9,.9,.42],[1.83,4.95,.84,.86,.4],[2.36,4.96,.6,.6,.36]],PK.them).position.y=.006;
  PK.bui=mesh(new T.PlaneGeometry(RW,RD),std({map:W.tex(TX.dust(480,675,12,.5)),transparent:true,roughness:.95,envMapIntensity:.2,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),[0,.01,0],{to:n,c:0});PK.bui.rotation.x=-Math.PI/2;
  // vệt sáng đèn thờ hắt từ phòng bên phải vào sàn
  const[k,x]=TX.cv(256),v=x.createRadialGradient(256,64,4,256,64,63);v.addColorStop(0,'rgba(255,96,22,.95)');v.addColorStop(.45,'rgba(240,74,16,.5)');v.addColorStop(1,'rgba(220,60,10,0)');x.translate(-512,0);x.scale(3,2);x.fillStyle=v;x.fillRect(0,0,256,128);PK.tho=mesh(new T.PlaneGeometry(4.6,5),new T.MeshBasicMaterial({map:W.tex(k),transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false}),[RW/2-2.3,.016,-.9],{to:n,c:0,r:0});PK.tho.rotation.x=-Math.PI/2}
@@ -27,7 +27,7 @@ const mat3=()=>PK.truc??=std({color:'#5a2c16',roughness:.5});
 // tờ lịch là ngày của việc xa nhất đã xong: 23 tháng Chạp cho tới mùng Bảy tháng Giêng
 const ngayLich=bo=>{const d=DAY.filter(q=>daXong(q.id,bo)).pop()?.d||'23';return d[0]==='M'?[+d.slice(1),'Tháng Giêng']:[+d||29,'Tháng Chạp']};
 const doLich=bo=>{const[n,th]=ngayLich(bo),m=PK.lichM;if(PK.so===n)return;PK.so=n;m.map.image=veLich(n,th);m.map.needsUpdate=true};
-const sanBong=k=>{O.floorM.roughness=.34-.1*k;O.floorM.envMapIntensity=.5+.4*k},noHoa=k=>{LV.o.mai.userData.tree.userData.bloom(k);PK.canh.userData.bloom(k)},NO=[.34,.78,1];
+const sanBong=k=>{O.floorM.roughness=.44-.17*k;O.floorM.envMapIntensity=.5+.45*k},noHoa=k=>{LV.o.mai.userData.tree.userData.bloom(k);PK.canh.userData.bloom(k)},NO=[.34,.78,1];
 // ánh đèn thờ, ban ngày thì nhạt đi một nửa: dùng lại đèn điểm có sẵn, không thêm đèn mới cho điện thoại
 const sangTho=k=>{if(!RIG[rig].eve)k*=.5;PK.tho.material.opacity=.42*k;if(rig==='toi')return;orbL.color.set('#ff6a1e');orbL.distance=9;orbL.position.set(160+RW/2+1.3,2.8,-.9);orbL.intensity=PK.lua=9*k};
 const denBan=k=>{if(!PK.g)return;PK.chup.emissiveIntensity=1.5*k;PK.quang.material.opacity=.5*k;PK.quang.visible=k>0};

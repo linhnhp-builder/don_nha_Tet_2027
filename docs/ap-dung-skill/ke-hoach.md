@@ -58,10 +58,10 @@ Việc ghi "không đổi" thì mời thẳng việc kế tiếp, không dừng 
 
 DỪNG: gửi ảnh từng việc, Bắc và Nam cạnh nhau.
 
-## Bước 3. Chuyển hình sang bản mới, mỗi mục một commit
+## Bước 3. Chuyển hình sang bản mới, mỗi mục một commit (xong, chờ Lin thử trên điện thoại)
 1. Cây đào và cây mai ở phòng khách, sân, bìa (xong).
-2. Đèn 26, 27, 28 cho từng miền.
-3. Sàn, gỗ, tường và bóng ở chân đồ.
+2. Đèn 26, 27, 28 cho từng miền (xong).
+3. Sàn, gỗ, tường và bóng ở chân đồ (xong).
 
 DỪNG: Lin xem ảnh và chơi thử trên điện thoại. Bản mới vẽ nét hơn bản cũ nên máy phải làm nhiều hơn, cần thử máy thật.
 
