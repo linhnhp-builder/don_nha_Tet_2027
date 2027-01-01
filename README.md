@@ -1,6 +1,6 @@
 # Dọn nhà đón Tết
 
-Game 3D trên điện thoại: mười bảy việc trước, trong và sau Tết. Chọn Tết Bắc (cây đào) hoặc Tết Nam (cây mai).
+Game 3D trên điện thoại: mười tám việc trước, trong và sau Tết. Mỗi người chơi một tên, mỗi tên một lượt riêng. Chọn Tết Bắc (cây đào) hoặc Tết Nam (cây mai).
 
 ```
 npm install
@@ -16,6 +16,10 @@ node tests/play.mjs goi-banh bac  # chỉ thử một việc
 |---|---|---|
 | Chữ, thứ tự việc, câu nhạc | `content/days.js` | Xem nhanh |
 | Một việc | `src/chores/<việc>/` | Việc đó, cả hai miền |
+| Phòng ngủ: bốn bước, làm dở thì lần sau làm tiếp | `src/chores/don-giuong/` (`index.js` các bước, `do-phong.js` đồ đạc, `giuong.js` bước dọn giường) | `node tests/qc.mjs moi` |
+| Nấu ăn với mẹ | `src/chores/nau-an/` | `node tests/play.mjs nau-an bac`, rồi `nam` |
+| Nhạc ngoài phố | `src/engine/nhac.js`, file `src/web/nhac-pho.mp3` | Nghe thử |
+| Đổi người chơi, mỗi tên một lượt | `src/engine/nguoi-choi.js` | `node tests/qc.mjs moi` |
 | Phòng khách, đồ đạc, cây đào và cây mai | `src/living-room/`, `src/art/rooms.js` | Kê nhà, quét, lau, giao thừa |
 | Món Tết hiện trong phòng khách sau mỗi việc, cảnh về ngắm nhà | `src/living-room/do-tet.js` | `node tests/qc.mjs phong` |
 | Cây đào, cây mai, cành cắm bình | `src/art/cay.js` | Phòng khách, tuốt lá, trồng cây, bàn thờ, đàn |
@@ -25,8 +29,20 @@ node tests/play.mjs goi-banh bac  # chỉ thử một việc
 | Cây đàn (tuỳ chọn), giao thừa | `src/evening/` | Rửa bát và giao thừa |
 | Máy quay, cảm ứng, tiếng, lưu, độ nét | `src/engine/` | Tất cả |
 
+## Ra bản mới
+
+1. Tăng `version` trong `package.json` và `package-lock.json`, thêm mục mới lên đầu `CHANGELOG.md`, ghi theo từng màn.
+2. Có màn mới hoặc đổi nhiều thì viết `docs/release/<bản>.md` kèm ảnh trước và sau.
+3. Chạy `npm test` và `npm run qc`, gộp vào `main`. Cloudflare Pages tự deploy.
+4. Mở https://don-nha-don-tet.pages.dev/version.json xem đúng số bản chưa, rồi tạo Release trên GitHub.
+
+Tiêu đề và mô tả khi chia sẻ link nằm ở `src/page.html`, ảnh là `src/web/anh-chia-se.jpg`.
+
 ## Luật
 
+- Mười bảy việc đầu không bao giờ khoá. Việc mới thì có `mo:'id-việc'` trong `content/days.js`: xong việc đó, người thân về, việc mới mở ra. Không dùng điểm hay sao.
+- Việc nhiều bước nhớ số bước đã xong ở `sv.buoc[id]`. Xong cả việc thì xoá đi.
+- Lượt đang chơi nằm ở `don-nha` như cũ, lượt của các tên khác nằm ở `don-nha-khac`. Chỉ lưu trên máy của người chơi, không gửi đi đâu.
 - Việc này không gọi mã của việc kia. Đồ dùng chung nằm ở `src/san/`, `src/living-room/`, `src/art/`.
 - Khác nhau giữa hai miền: trong `content/days.js` viết `['Bắc','Nam']`, trong mã dùng `v2('Bắc','Nam')` hoặc `VUNG.bac`.
 - Đàn là thú vui lúc rảnh, không thuộc việc Tết: chỉ mở từ lối "Phòng đàn" nhỏ trong cảnh nhà ở bìa, xong việc không mời đàn.
@@ -34,7 +50,8 @@ node tests/play.mjs goi-banh bac  # chỉ thử một việc
 - Mở game là đứng ngoài phố, chạm vào nhà mình thì vào danh sách việc. Tên nhà người chơi đặt nằm ở `sv.ten` (không có chữ "Nhà" ở trước), gợi ý tên ở `TEN_NHA` trong `content/days.js`. Bản lưu cũ chưa có tên thì được hỏi một lần.
 - Nhà ngoài phố đổi theo việc đã làm: bảng `monPho` trong `src/engine/pho.js`.
 - Ảnh thẻ việc ở `content/the/`. Đổi cảnh thì chụp lại: `npm run build && node scripts/anh-the.mjs && npm run build`.
-- Độ nét nằm ở đầu `src/engine/boot.js`. Máy yếu thì hạ từng nấc, không xuống dưới 1.75 điểm ảnh cho mỗi điểm màn hình.
+- Độ nét và nhịp vẽ nằm ở `src/engine/muot.js`. Lúc mở, game đo máy rồi chọn nấc nét vừa sức, không xuống dưới 1.75 điểm ảnh cho mỗi điểm màn hình. Máy vẫn không kịp thì giữ đều 30 hình mỗi giây. Sửa xong chạy `node tests/qc.mjs muot`.
+- Xem máy chạy bao nhiêu hình mỗi giây: chạm năm lần liền vào tên game.
 
 Mỗi lần sửa tạo một nhánh ngắn từ `main`, ví dụ `quet-nha/them-la-kho`. Test chạy qua thì báo Lin; gộp vào `main` là việc của Lin, vì `main` tự lên web.
 

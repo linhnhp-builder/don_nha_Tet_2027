@@ -9,6 +9,8 @@ const hoa=(x,X,Y,R,bac,rot=0)=>{ // vẽ một bông đào hoặc mai trên gi�
   for(let k=0;k<5;k++){x.save();x.rotate(k*TAU/5);x.fillStyle=bac?'#f27a9f':'#f6b51c';x.beginPath();x.moveTo(0,0);x.bezierCurveTo(R*.62,-R*.3,R*.56,-R*1.05,0,-R);x.bezierCurveTo(-R*.56,-R*1.05,-R*.62,-R*.3,0,0);x.fill();x.fillStyle=bac?'rgba(255,214,226,.75)':'rgba(255,232,150,.7)';x.beginPath();x.ellipse(0,-R*.68,R*.2,R*.22,0,0,7);x.fill();x.restore()}
   x.fillStyle=bac?'#a81f4a':'#b4561a';for(let k=0;k<9;k++){const a=k*.7;x.beginPath();x.arc(Math.cos(a)*R*.24,Math.sin(a)*R*.24,R*.05,0,7);x.fill()}x.beginPath();x.arc(0,0,R*.11,0,7);x.fill();x.restore()};
 const chu=(x,t,X,Y,size,max,w=800)=>{x.font=`${w} ${size}px Phudu, sans-serif`;const m=x.measureText(t).width;if(m>max)x.font=`${w} ${size*max/m}px Phudu, sans-serif`;x.fillText(t,X,Y)};
+// cỡ chữ chung cho cả cặp câu đối: lấy theo chữ dài nhất, để chữ nào cũng cao bằng nhau
+const coChung=(x,L,size,max,w=800)=>{x.font=`${w} ${size}px Phudu, sans-serif`;return Math.min(size,...L.map(t=>size*max/x.measureText(t).width))};
 const giay=(w,h,f)=>{const[c,x]=TX.cv(w,h);x.textAlign='center';x.textBaseline='middle';f(x,w,h);return c};
 
 // ================= sân trước nhà
@@ -29,8 +31,8 @@ L.san=()=>{
   mesh(B(34,.2,.2),go,[0,5.8,-1.95],{to:st});for(const x of[-3.4,3.4])mesh(C(.13,.15,5.8,14),go,[x,2.9,-1.95],{to:st});
   fuse(st);
   // câu đối đỏ hai bên cửa
-  const cd=(t,X)=>mesh(new T.PlaneGeometry(.62,3.1),std({map:tex(giay(256,1280,(x,w,h)=>{x.fillStyle='#b3231b';x.fillRect(0,0,w,h);x.strokeStyle='#e2b04a';x.lineWidth=10;x.strokeRect(14,14,w-28,h-28);x.fillStyle='#f3c95f';t.forEach((s,i)=>chu(x,s,w/2,170+i*314,132,w-54))})),roughness:.8}),[X,2.75,-3.08],{to:g,c:0});
-  cd(['Xuân','sang','nhà','ấm'],-2.42);cd(['Tết','đến','người','vui'],2.42);
+  const DOI=[['Xuân','sang','nhà','ấm'],['Tết','đến','lòng','vui']],cd=(t,X)=>mesh(new T.PlaneGeometry(.62,3.1),std({map:tex(giay(256,1280,(x,w,h)=>{x.fillStyle='#b3231b';x.fillRect(0,0,w,h);x.strokeStyle='#e2b04a';x.lineWidth=10;x.strokeRect(14,14,w-28,h-28);x.fillStyle='#f3c95f';const co=coChung(x,DOI.flat(),132,w-44);t.forEach((s,i)=>chu(x,s,w/2,170+i*314,co,w))})),roughness:.8}),[X,2.75,-3.08],{to:g,c:0});
+  cd(DOI[0],-2.42);cd(DOI[1],2.42);
   // lồng đèn
   for(const s of[-1,1]){const l=longDen();l.position.set(s*2.42,5.1,-2.05);g.add(l)}
   // cây nêu, chỉ dựng từ 23 tháng Chạp
@@ -39,7 +41,7 @@ L.san=()=>{
   g.userData.doi=()=>{ // thay theo miền
     if(g.userData.v===VUNG.v)return;g.userData.v=VUNG.v;if(O.sanDo)g.remove(O.sanDo);O.sanDo=G();g.add(O.sanDo);O.sanTuong.color.set(bac()?'#f8d98a':'#9ccabd');O.sanTuong.emissive.set(bac()?'#ffc85a':'#6fb0a0');
     if(bac()){const q=quat();q.position.set(2.85,0,-1.2);O.sanDo.add(q);O.sanDo.add(mua(9,9,150,[0,0,1]))}
-    else{for(const[x,z]of[[2.5,-1.5],[3.15,-.85],[-3.5,-1.35]]){const q=vanTho();q.position.set(x,0,z);O.sanDo.add(q)}for(const s of[-1,1]){const d=duaHauTrai();d.position.set(s*1.75,.5,-2.35);O.sanDo.add(d)}}
+    else{for(const[x,z]of[[2.5,-1.5],[3.15,-.85],[-3.5,-1.35]]){const q=vanTho();q.position.set(x,0,z);O.sanDo.add(q)}for(const s of[-1,1]){const d=quat();d.scale.setScalar(.54);d.position.set(s*1.74,.22,-2.15);d.rotation.y=s*.9;O.sanDo.add(d)}}
   };
   return g};
 const san=o=>{const g=RM.get('san');g.userData.doi();O.neu.visible=!!o?.neu;O.neu.rotation.set(0,0,0);return g};
@@ -50,7 +52,7 @@ function neu(){const g=G(),tre=std({color:'#a9b455',roughness:.6}),dot=std({colo
   for(let i=0;i<14;i++){const a=i*1.3,p=c.getPoint(.8+.2*(i%7)/7),q=mesh(ball(.3,8,6),std({color:'#6f9440',roughness:.8}),[p.x+Math.cos(a)*.24,p.y+.05,p.z+Math.sin(a)*.24],{to:g});q.scale.set(1,.06,.2);q.rotation.set(0,-a,-.35)}fuse(g);
   const tr=G();tr.position.copy(c.getPoint(.9));g.add(tr);g.userData.treo=tr;const day=std({color:'#c4291c',roughness:.8});mesh(C(.01,.01,.9,4),day,[0,-.45,0],{to:tr});mesh(new T.TorusGeometry(.3,.02,6,24),std({color:'#c79a5a',roughness:.8}),[0,-.95,0],{to:tr}).rotation.x=1.3;
   for(let i=0;i<5;i++){const a=i*TAU/5,x=Math.cos(a)*.29,z=Math.sin(a)*.29;mesh(C(.008,.008,.34,4),day,[x,-1.12,z],{to:tr});i%2?mesh(ball(.07,10,8),std({color:'#b98a45',metalness:1,roughness:.35}),[x,-1.32,z],{to:tr}):mesh(B(.13,.3,.012),day,[x,-1.42,z],{to:tr})}
-  const co=mesh(new T.PlaneGeometry(.42,1.9,2,8),std({map:mt('phuon',()=>giay(160,720,(x,w,h)=>{x.fillStyle='#c4291c';x.fillRect(0,0,w,h);x.strokeStyle='#f0c25a';x.lineWidth=8;x.strokeRect(10,10,w-20,h-20);x.fillStyle='#f6d06e';['Mừng','xuân','Đinh','Mùi'].forEach((t,i)=>chu(x,t,w/2,100+i*172,58,w-38))})),roughness:.8,side:T.DoubleSide}),[.07,4.2,.06],{to:g});co.geometry.translate(.22,0,0);g.userData.co=co;return g}
+  const co=mesh(new T.PlaneGeometry(.42,1.9,2,8),std({map:mt('phuon',()=>giay(160,720,(x,w,h)=>{x.fillStyle='#c4291c';x.fillRect(0,0,w,h);x.strokeStyle='#f0c25a';x.lineWidth=8;x.strokeRect(10,10,w-20,h-20);x.fillStyle='#f6d06e';const L=['Mừng','xuân','Đinh','Mùi'],co=coChung(x,L,58,w-38);L.forEach((t,i)=>chu(x,t,w/2,100+i*172,co,w))})),roughness:.8,side:T.DoubleSide}),[.07,4.2,.06],{to:g});co.geometry.translate(.22,0,0);g.userData.co=co;return g}
 // chậu quất
 function chau(R=.5,h=.7){const g=G(),d=mesh(new T.CircleGeometry(R*.9,28),std({color:'#4a3322',roughness:1}),[0,h*.89,0],{to:g,c:0});d.rotation.x=-Math.PI/2;mesh(lathe([[.001,.02],[R*.62,.02],[R*.7,.08],[R*.94,h*.75],[R,h*.92],[R*1.08,h*.95],[R*1.04,h],[R*.9,h*.9],[R*.86,h*.86],[.001,h*.86]],30),phy({map:mt('o5',()=>{const c=TX.outer(5);return c}),roughness:.2,side:T.DoubleSide}),null,{to:g});return g}
 function quat(){const g=G(),q=chau(.55,.75);g.add(q);const r=r0(17),la=new T.InstancedMesh(ball(1,6,5),std({color:'#3d6b35',roughness:.8}),190),tr=new T.InstancedMesh(ball(1,12,10),std({color:'#f08c1c',roughness:.4,emissive:'#7a2c00',emissiveIntensity:.25}),70),o=new T.Object3D;mesh(C(.05,.07,.8,8),std({color:'#5b4030',roughness:1}),[0,1,0],{to:g});
@@ -119,7 +121,7 @@ function mat2(o){return giay(1024,512,(x,w,h)=>{x.fillStyle=o.da||'#f0bb8c';x.fi
 const gam=(a,b)=>giay(256,256,(x,w)=>{x.fillStyle=a;x.fillRect(0,0,w,w);x.strokeStyle=b;x.fillStyle=b;x.lineWidth=5;for(const[X,Y]of[[64,64],[192,192]]){x.beginPath();x.arc(X,Y,40,0,7);x.stroke();for(let k=0;k<4;k++){x.save();x.translate(X,Y);x.rotate(k*1.57);x.beginPath();x.ellipse(0,-17,8,14,0,0,7);x.fill();x.restore()}}});
 let khan;
 function nguoi(k){
-  const bac=VUNG.bac,K={ong:{h:1.04,ao:['#7a2230','#d9a441'],gia:1,toc:'#e8e2d6',rau:1,khan:'#1c1a22',quan:'#f0ece0'},ba:{h:.98,ao:bac?['#4a2f5e','#c9a2c9']:['#6d3a6e','#8a558c'],gia:1,toc:'#d9d3c8',quan:'#1d1a1c'},co:{h:1.02,ao:bac?['#c2365f','#f2a6bd']:['#e0a01c','#f8d874'],toc:'#241814',quan:'#f6f0e4'},trai:{h:.72,ao:['#c4291c','#f0c25a'],toc:'#1c1412',quan:'#f0e2b4',be:1},gai:{h:.7,ao:bac?['#e85d86','#ffd2de']:['#f2b21c','#fff0b0'],toc:'#1c1412',quan:'#fff6ea',be:1},ti:{h:.58,ao:['#2f7d6b','#f0d27a'],toc:'#1c1412',quan:'#c4291c',be:1}}[k];
+  const bac=VUNG.bac,K={ong:{h:1.04,ao:['#7a2230','#d9a441'],gia:1,toc:'#e8e2d6',rau:1,khan:'#1c1a22',quan:'#f0ece0'},ba:{h:.98,ao:bac?['#4a2f5e','#c9a2c9']:['#6d3a6e','#8a558c'],gia:1,toc:'#d9d3c8',quan:'#1d1a1c'},co:{h:1.02,ao:bac?['#c2365f','#f2a6bd']:['#e0a01c','#f8d874'],toc:'#241814',quan:'#f6f0e4'},me:{h:1,ao:bac?['#9c3f52','#eab7ac']:['#3f7f86','#bfe0d6'],toc:'#2a1a16',quan:'#2b2430'},trai:{h:.72,ao:['#c4291c','#f0c25a'],toc:'#1c1412',quan:'#f0e2b4',be:1},gai:{h:.7,ao:bac?['#e85d86','#ffd2de']:['#f2b21c','#fff0b0'],toc:'#1c1412',quan:'#fff6ea',be:1},ti:{h:.58,ao:['#2f7d6b','#f0d27a'],toc:'#1c1412',quan:'#c4291c',be:1}}[k];
   const vai=lap(mt('ao'+k+(bac?1:0),()=>gam(...K.ao)));vai.repeat.set(3,2);const g=G(),be=K.be,m=std({map:vai,roughness:.75}),da=std({color:'#f0bb8c',roughness:.7}),toc=std({color:K.toc,roughness:.75});
   for(const s of[-1,1]){mesh(C(.13,.15,.62,12),std({color:K.quan,roughness:.9}),[s*.17,.36,0],{to:g});const q=mesh(ball(.16,12,8),std({color:'#3a2018',roughness:.7}),[s*.17,.07,.06],{to:g});q.scale.set(.85,.5,1.35)}
   // thân áo: vạt xoè nhẹ
@@ -131,6 +133,7 @@ function nguoi(k){
   if(k==='ong'){const q=mesh(lathe([[R*.74,.0],[R*.98,.02],[R*1.02,.14],[R*.9,.26],[R*.66,.26],[R*.7,.12]],30),std({color:K.khan,roughness:.6,side:T.DoubleSide}),[0,R*.44,-.05],{to:dau});q.rotation.x=-.16;for(let i=0;i<3;i++){const t=mesh(new T.TorusGeometry(R*(1-i*.03),.014,5,30),std({color:'#3d3844',roughness:.6}),[0,R*.44+.06+i*.07,-.05-i*.01],{to:dau});t.rotation.x=Math.PI/2-.16}}
   if(k==='ba'){if(bac){const q=mesh(new T.TorusGeometry(R*.86,.105,12,36),std({color:'#2a1c2e',roughness:.7}),[0,R*.42,-.06],{to:dau});q.rotation.x=Math.PI/2-.42}else{mesh(ball(.2,16,12),toc,[0,.12,-R*.98],{to:dau});const q=mesh(new T.TorusGeometry(.27,.075,8,24),std({map:khan||=tex(giay(64,64,(x,w)=>{x.fillStyle='#f0ece0';x.fillRect(0,0,w,w);x.fillStyle='#2a2a2e';for(let i=0;i<4;i++)for(let j=0;j<4;j++)if((i+j)%2)x.fillRect(i*16,j*16,16,16)}),{rep:[7,2]}),roughness:.9}),[0,1.62,.03],{to:g});q.rotation.x=1.35}}
   if(k==='co'){const q=mesh(ball(R*1.0,22,16),toc,[0,-.12,-.12],{to:dau});q.scale.set(1.02,1.1,.8);const v=mesh(new T.TorusGeometry(R*.98,.05,8,36),std({color:bac?'#ffd2de':'#c4291c',roughness:.6}),[0,.1,-.03],{to:dau});v.rotation.x=1.15}
+  if(k==='me'){const q=mesh(ball(R*1.03,24,18),toc,[0,-.05,-.13],{to:dau});q.scale.set(1.04,1.08,.84);mesh(ball(.23,18,14),toc,[0,R*.98,-.2],{to:dau});mesh(new T.TorusGeometry(.17,.04,8,22),std({color:bac?'#f0c25a':'#e0533a',roughness:.6}),[0,R*.84,-.17],{to:dau}).rotation.x=1.3;for(const s of[-1,1]){const m2=mesh(ball(.2,14,12),toc,[s*R*.74,.16,R*.36],{to:dau});m2.scale.set(.62,1.1,.7);mesh(ball(.035,8,6),std({color:'#f0c25a',roughness:.4}),[s*R*1.02,-.14,.04],{to:dau})}const td=mesh(lathe([[.44,.5],[.42,.72],[.345,1.1],[.33,1.3]],20),std({color:bac?'#f3e3c4':'#f6d98a',roughness:.95,side:T.DoubleSide}),null,{to:g});td.geometry=new T.LatheGeometry([[.5,.5],[.485,.72],[.385,1.1],[.37,1.34]].map(p=>new T.Vector2(...p)),18,-.85,1.7);td.scale.z=.84}
   if(k==='gai')for(const s of[-1,1]){mesh(ball(.19,14,12),toc,[s*R*.74,R*.78,-.06],{to:dau});mesh(new T.TorusGeometry(.13,.035,6,16),std({color:'#c4291c',roughness:.6}),[s*R*.66,R*.68,-.05],{to:dau}).rotation.set(1.1,s*.6,0)}
   if(k==='trai')mesh(new T.ConeGeometry(.12,.2,8),toc,[0,R*1.08,.02],{to:dau});
   if(k==='ti'){mesh(ball(.15,12,10),toc,[0,R*1.12,0],{to:dau});mesh(new T.TorusGeometry(.09,.03,6,14),std({color:'#f0c25a',roughness:.6}),[0,R*1.02,0],{to:dau}).rotation.x=Math.PI/2}
@@ -209,9 +212,9 @@ function keo(i){const g=G(),m=std({color:['#d8332a','#2f8a6b','#e8a01c'][i%3],ro
 function trangTri(){const g=G();
   const p=mesh(new T.PlaneGeometry(.95,.95),std({map:mt('phuc',()=>giay(400,400,(x,w)=>{x.fillStyle='#b3231b';x.fillRect(0,0,w,w);x.strokeStyle='#e2b04a';x.lineWidth=14;x.strokeRect(20,20,w-40,w-40);x.save();x.translate(w/2,w/2);x.rotate(Math.PI/4);x.fillStyle='#f3c95f';chu(x,'Phúc',0,8,170,330);x.restore()})),roughness:.85}),[2.26,1.42,-4.44],{to:g,c:0});p.rotation.z=Math.PI/4;p.scale.setScalar(.58);
   if(VUNG.bac){const q=quat();q.position.set(-2.55,-.1,6.6);g.add(q);g.add(mua(7,5,70,[0,-.1,7.4]))}
-  else{const q=vanTho();q.position.set(-2.7,-.1,6.5);g.add(q);const d=duaHauTrai();d.position.set(-1.75,.36,6.9);g.add(d)}
+  else{const q=vanTho();q.position.set(-2.7,-.1,6.5);g.add(q);const d=vanTho();d.position.set(-1.85,-.1,6.95);d.rotation.y=1.9;d.scale.setScalar(.82);g.add(d)}
   return g}
 // xác hoa cho việc quét mùng Bốn
 function xacHoa(){const q=new T.CircleGeometry(1,8),p=q.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setXYZ(i,x*(.72+.2*y),y,.3*(x*x+y*y))}q.rotateX(-Math.PI/2);q.computeVertexNormals();
   return[[q,std(VUNG.bac?{color:'#f78fb0',emissive:'#a02a50',emissiveIntensity:.25,roughness:.8,side:T.DoubleSide}:{color:'#ffc928',emissive:'#a86000',emissiveIntensity:.35,roughness:.8,side:T.DoubleSide}),[.085,.13],[1,.6,1]],[ball(1,8,6),std({color:'#7a1d16',roughness:.5}),[.06,.085],[.62,.3,1]],[(()=>{const g=new T.PlaneGeometry(2,1.4,3,1),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,(i%2)*.35);g.rotateX(-Math.PI/2);g.computeVertexNormals();return g})(),std({color:'#d8332a',roughness:.4,side:T.DoubleSide}),[.1,.14],[1,1,1]]]}
-return{san,neu,lo,toGiay,giayCung,bongBay,ca,nguoi,baoLiXi,la,laM,lat,banh,gaoT,dauT,MON,MAM,mon,mam,khoiT,CON,banBau,xucXac,keo,trangTri,xacHoa,chau,hoa,giay,chu,quat,vanTho,mua,tick(dt,t){for(const f of nhip)f(dt,t)}}})();
+return{san,neu,lo,toGiay,giayCung,bongBay,ca,nguoi,baoLiXi,la,laM,lat,banh,gaoT,dauT,MON,MAM,mon,mam,khoiT,CON,banBau,xucXac,keo,trangTri,xacHoa,chau,hoa,giay,chu,coChung,quat,vanTho,mua,tick(dt,t){for(const f of nhip)f(dt,t)}}})();

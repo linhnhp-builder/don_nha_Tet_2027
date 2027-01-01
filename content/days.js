@@ -8,6 +8,7 @@ const BPM=84;
 // tên nhà gợi ý lúc treo biển, người chơi gõ tên khác cũng được. Biển luôn viết "Nhà" ở trước
 const TEN_NHA={bac:['Bà Nội','Mẹ Hương','Bác Cả','Cô Hoa','Cậu Út','Mình'],nam:['Má Hường','Ngoại','Út Lan','Cô Ba','Chú Bảy','Mình']};
 const GD=[['truoc','Trước Tết'],['trong','Trong Tết'],['sau','Sau Tết']];
+// mo: việc mới, chỉ mở sau khi làm xong việc có id này · khoa: câu ghi trên thẻ lúc chưa mở
 const DAY=[
   // ---------------- trước Tết
   {
@@ -22,7 +23,7 @@ const DAY=[
     n:['Thả cá chép','Đưa ông Táo'],
     l:['Ba con cá chở ba vị Táo về trời.','Bộ cò bay, ngựa chạy đưa ông Táo về trời.'],
     x:['Thả cá thôi, túi ni lông mang về nhé.','Ông Táo đi rồi, đêm giao thừa rước về.'],
-    ve:'Treo lịch bloc, đếm từng ngày tới Tết.',
+    ve:'Treo lịch, đếm từng ngày tới Tết.',
     ch:[[58,62,65,69],[52,55,60,67]], b:[34,36]
   },
   {
@@ -44,10 +45,10 @@ const DAY=[
   },
   {
     id:'don-giuong', gd:'truoc', d:'25', ngay:'25 tháng Chạp', viec:'don-giuong', phong:'giuong',
-    n:'Dọn giường',
-    l:'Tối nay mẹ về ngủ.',
-    x:['Chăn gối thơm mùi nắng.','Mền gối thơm mùi nắng.'],
-    ve:'Mẹ về tới rồi!',
+    n:'Dọn phòng ngủ',
+    l:'Tối nay mẹ về, dọn cả phòng cho mẹ.',
+    x:['Phòng sáng trưng, chăn gối thơm mùi nắng.','Phòng sáng trưng, mền gối thơm mùi nắng.'],
+    ve:'Mẹ về rồi, đang ở trong bếp.',
     cau:[69,0,72,0,74,72,0,69],
     ch:[[50,57,60,65],[52,57,60,64]], b:[38,33]
   },
@@ -94,6 +95,14 @@ const DAY=[
     ve:'Bàn thờ sáng đèn, cả nhà về đủ.',
     cau:[72,0,74,77,0,72,69,65],
     ch:[[58,62,65,72],[53,60,65,69]], b:[34,41]
+  },
+  {
+    id:'nau-an', gd:'truoc', d:'29', ngay:'Chiều tất niên', viec:'nau-an', phong:'bepcui',
+    mo:'don-giuong', khoa:'Dọn xong phòng ngủ thì mẹ về nấu cùng',
+    n:['Nấu canh măng với mẹ','Kho nồi thịt với mẹ'],
+    l:['Măng khô, chân giò. Mẹ nấu, mình phụ một tay.','Thịt ba rọi, hột vịt, nước dừa. Mẹ nấu, mình phụ một tay.'],
+    x:['Mẹ nếm rồi gật đầu. Mâm tất niên có món đầu tiên.','Mẹ nếm rồi gật đầu. Mâm tất niên có món đầu tiên.'],
+    ch:[[58,62,65,69],[53,57,60,65]], b:[34,33]
   },
   // ---------------- trong Tết
   {

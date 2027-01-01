@@ -27,7 +27,7 @@ function pen(i){const g=new T.Group,c=['#b5321c','#23477e','#2f6b57'][i],m=std({
 function ball(i){const q=new T.IcosahedronGeometry(.3,2),p=q.attributes.position,r=TX.rng(i*77+5),H={};for(let k=0;k<p.count;k++){const key=[p.getX(k),p.getY(k),p.getZ(k)].map(v=>v.toFixed(2)).join();const s=H[key]??=.76+r()*.36;p.setXYZ(k,p.getX(k)*s,p.getY(k)*s,p.getZ(k)*s)}q.computeVertexNormals();const g=new T.Group;mesh(q,std({color:'#eee6d2',roughness:1,flatShading:true}),null,{to:g});return g}
 // ---------------- phòng ngủ
 L.giuong=()=>{const g=room('giuong',120),st=new T.Group,dk=std({map:tex(TX.wood(5,'#6b3a20','#43200f'),{rep:[1.2,1]}),roughness:.45});g.add(st);
- pl(34,26,std({map:tex(TX.gachtau(),{rep:[17,13]}),roughness:.62}),[0,0,2],-Math.PI/2,st);mesh(new T.PlaneGeometry(34,14),wallMat('#cf9a84','178,112,92','226,184,160',61),[0,6,-4.2],{to:st,c:0});mesh(B(34,.5,.1),std({color:'#7b3e2a',roughness:.8}),[0,.25,-4.14],{to:st});
+ pl(34,26,std({map:tex(TX.gachtau(),{rep:[17,13]}),roughness:.62}),[0,0,2],-Math.PI/2,st);mesh(new T.PlaneGeometry(34,14),wallMat('#efb9a2','206,136,112','252,214,192',61),[0,6,-4.2],{to:st,c:0});mesh(B(34,.5,.1),std({color:'#7b3e2a',roughness:.8}),[0,.25,-4.14],{to:st});
  for(const x of[-2.2,2.2]){mesh(rbox(.2,.5,6.1,.06),dk,[x,.72,0],{to:st});for(const z of[-2.95,2.95])mesh(rbox(.26,z<0?2.5:1.1,.26,.06),dk,[x,z<0?1.25:.55,z],{to:st})}mesh(rbox(4.4,.36,.18,.06),dk,[0,.74,3],{to:st});mesh(rbox(4.6,.26,.2,.06),dk,[0,2.42,-2.95],{to:st});mesh(rbox(4.4,.2,.16,.05),dk,[0,1.3,-2.95],{to:st});for(let i=0;i<9;i++)mesh(C(.05,.05,1,8),dk,[-1.8+i*.45,1.85,-2.95],{to:st});
  const m=cloth(4.2,5.8,.5,std({color:'#e6dcc6',roughness:1}),.2);m.position.set(0,.92,0);m.castShadow=m.receiveShadow=true;st.add(m);
  // tủ đầu giường, đôi dép

@@ -13,3 +13,5 @@
 Có sẵn để dùng: `Film` (lớp dơ lau được), `dragger` (kéo thả), `ghost` (đốm sáng chỉ tay), `say` (lời nhắc), `ping` (một nốt nhỏ khi làm được), `TET.san()` (sân nhà), `dotLua()` (thau lửa), `laCay()` (lá trên cây).
 
 Tờ nhạc có đúng bảy dòng, ứng với bảy việc có `cau`. Việc mới không cần `cau`. Phòng mới thì thêm vào `src/art/rooms.js` hoặc `src/art/tet.js`, góc máy `SHOT` và đèn `RIG` ở `src/engine/core.js`.
+
+Việc nhiều bước thì xem mẫu `src/chores/don-giuong/index.js`: mỗi bước một khối, xong gọi `qua()`, gọi `ghiBuoc(bước, tên các bước)` để hiện chấm tròn. File phụ để cạnh `index.js` thì build tự nạp trước.
