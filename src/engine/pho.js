@@ -16,7 +16,7 @@ function hoiTen(){const o=$('oten');say('');ghost();$('pho').hidden=true;$('ten'
 function thuTen(){const n=gonTen($('oten').value);PHO.vietTen('Nhà '+(n||'Mình'));$('goiy').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));const cu=nhaMoi&&n&&timLuot(n);$('tren').textContent=cu?'Chơi tiếp nhà '+gonTen(cu.ten):'Treo biển';$('huy').hidden=!nhaMoi}
 // tên đã có người chơi trên máy này thì vào tiếp lượt đó, không tạo lượt mới đè lên
 const timLuot=n=>[sv,...dsKhac()].find(q=>q.ten&&cungTen(q.ten,n));
-function treoBien(){let n=gonTen($('oten').value);if(nhaMoi){nhaMoi=false;const cu=n&&timLuot(n);if(!n){n='Mình';for(let i=2;timLuot(n);i++)n='Mình '+i}$('oten').blur();$('ten').hidden=true;audio();fade(()=>{if(cu!==sv)doiLuot(cu||{...moi(),mien:VUNG.v,ten:n});else veMien();raPho();PHO.vietTen(tenNha());S.xong()});return}
+function treoBien(){let n=gonTen($('oten').value);if(nhaMoi){nhaMoi=false;const cu=n&&timLuot(n);if(!n){n='Mình';for(let i=2;timLuot(n);i++)n='Mình '+i}$('oten').blur();$('ten').hidden=true;audio();fade(()=>{if(cu!==sv)doiLuot(cu||{...moi(),mien:VUNG.v,ten:n});else veMien();if(!cu)DL.gui('chon_mien');raPho();PHO.vietTen(tenNha());S.xong()});return}
   // sửa tên nhà đang chơi: trùng tên người khác thì thêm số cho khỏi lẫn
   n=n||'Mình';if(dsKhac().some(q=>cungTen(q.ten,n))){const g=n.slice(0,13).trim();for(let i=2;dsKhac().some(q=>cungTen(q.ten,n));i++)n=g+' '+i}sv.ten=n;store.set();$('oten').blur();$('ten').hidden=true;$('pho').hidden=false;ghiTen();PHO.vietTen(tenNha());khungPho(false);audio();S.xong();for(let i=0;i<10;i++)spark(V(400+(i-4.5)*.42,5.1,1.9))}
 $('oten').oninput=thuTen;$('ten').onsubmit=e=>e.preventDefault();

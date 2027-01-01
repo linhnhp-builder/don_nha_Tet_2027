@@ -4,7 +4,7 @@ const TW=1080,TH=1350;
 let nguoiRu='';try{const m=/[#&]nha=([^&]*)/.exec(location.hash);if(m){nguoiRu=gonTen(decodeURIComponent(m[1]));history.replaceState(history.state,'',location.pathname+location.search)}}catch{}
 const loiRu=()=>nguoiRu?`Nhà ${nguoiRu} rủ bạn dọn nhà đón Tết`:'';
 const linkMoi=()=>{const n=gonTen(sv.ten);return LINK_GAME+'?'+NGUON_GUI+(n&&!cungTen(n,'Mình')?'#nha='+encodeURIComponent(n):'')};
-const baoGui=kieu=>{try{if(typeof DL!=='undefined')DL.gui('bam_gui',{kieu})}catch{}};
+const baoGui=kieu=>DL.gui('bam_gui',{kieu});
 async function chepLink(){const l=linkMoi();try{await navigator.clipboard.writeText(l);return true}catch{}
  // khung của Zalo và máy cũ hay chặn cách trên: chép qua một ô chữ ẩn
  const o=document.createElement('textarea');o.value=l;o.readOnly=true;o.style.cssText='position:fixed;left:0;top:0;opacity:0;font-size:16px;user-select:text;-webkit-user-select:text';document.body.append(o);o.select();o.setSelectionRange(0,l.length);let r=false;try{r=document.execCommand('copy')}catch{}o.remove();return r}

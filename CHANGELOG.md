@@ -2,16 +2,18 @@
 
 Bản mới nhất ở trên cùng. Ngày theo giờ Việt Nam. Xem bản nào đang chạy thật: https://don-nha-don-tet.pages.dev/version.json
 
+Giờ lên web chính xác của từng bản: trang Releases trên GitHub.
+
 Cách đánh số `X.Y.Z`: X khi làm lại lớn, Y khi có màn hoặc việc mới, Z khi sửa nhỏ.
 
-## 3.5.0 · 1/1/2027 · chưa lên web
+## 3.5.0 · 1/1/2027, chiều · lên web
 Ảnh từng màn: [docs/release/3.5.0.md](docs/release/3.5.0.md).
 - **Thiệp nhà mình (mới):** xem xong pháo hoa giao thừa thì làm được thiệp có ảnh mặt tiền nhà, biển tên, câu chúc theo miền. Xong hết mọi việc thì có thiệp hết Tết.
 - **Gửi thiệp:** mở bảng chia sẻ của điện thoại. Máy không hỗ trợ thì nhấn giữ thiệp để lưu ảnh và chép link.
 - **Góc phố:** nút "Rủ bạn" gửi link game.
 - **Người nhận mở link:** thấy "Nhà Bà Nội rủ bạn dọn nhà đón Tết" ở màn chọn miền.
 
-## 3.4.0 · 1/1/2027 · chưa lên web
+## 3.4.0 · 1/1/2027, trưa · lên web cùng bản 3.5.0
 Ảnh trước và sau: [docs/release/3.4.0.md](docs/release/3.4.0.md).
 - **Màn chờ (mới):** "Tết cận rồi, chờ xíu nha!", cây chổi quét sân theo phần đã tải. Hiện ngay khi trang vừa mở, thay cho màn trắng rồi đỏ trơn. Mạng chậm thì có câu báo, mở hỏng thì có nút Mở lại.
 - **Chọn Tết Bắc, Tết Nam:** ai chưa đặt tên nhà đều được hỏi miền trước, kể cả người từng chơi bản cũ. Bấm "+ Người mới" cũng được hỏi. Lúc dựng phố của miền vừa chọn có thẻ báo chờ.
@@ -22,6 +24,9 @@ Cách đánh số `X.Y.Z`: X khi làm lại lớn, Y khi có màn hoặc việc 
 - **Danh sách việc:** cuối danh sách có "Thêm người chơi khác", máy có từ hai tên thì là "Đổi người chơi".
 - **Mở trong Zalo, Messenger trên Android:** bỏ khoảng trống thừa ở mép trên. Máy để chữ to thì nút không đè lên nhau ở góc phố, danh sách việc, Ai chơi lượt này.
 - **Góc phố:** nhạc tải sẵn trong lúc chờ. Tải hỏng thì tự thử lại. Có cuộc gọi hoặc qua app khác rồi quay lại, chạm một cái là có nhạc lại. iPhone đời cũ đang gạt im lặng vẫn có tiếng.
+
+## 3.3.1 · 1/1/2027 · lên web cùng bản 3.5.0
+- **Cả game:** đo ẩn danh bằng GA4: người chơi từ đâu tới, bắt đầu và xong việc nào, lỗi. Không màn nào thay đổi. Hướng dẫn: [docs/do-luong.md](docs/do-luong.md).
 
 ## 3.3.0 · 1/1/2027 · lên web
 Ảnh từng màn trước và sau: [docs/release/3.3.0.md](docs/release/3.3.0.md). Gồm các bản 3.1.0 đến 3.2.3 bên dưới, chưa bản nào lên web riêng.

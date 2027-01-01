@@ -30,6 +30,7 @@ node tests/play.mjs goi-banh bac  # chỉ thử một việc
 | Sân nhà, thau lửa, lá cây | `src/san/`, `src/art/tet.js` | Tuốt lá, ông Táo, lì xì, hoá vàng, trồng cây |
 | Món ăn, bánh, người, bầu cua | `src/art/tet.js` | Việc có món đó |
 | Cây đàn (tuỳ chọn), giao thừa | `src/evening/` | Rửa bát và giao thừa |
+| Đo người chơi từ đâu tới, làm việc nào | `content/do-luong.js` (mã GA4), `src/engine/do-luong.js`, hướng dẫn ở `docs/do-luong.md` | `node tests/qc.mjs nguon` |
 | Máy quay, cảm ứng, tiếng, lưu, độ nét | `src/engine/` | Tất cả |
 
 ## Ra bản mới
@@ -46,7 +47,7 @@ Tiêu đề và mô tả khi chia sẻ link nằm ở `src/page.html`, ảnh là
 - Mười bảy việc đầu không bao giờ khoá. Việc mới thì có `mo:'id-việc'` trong `content/days.js`: xong việc đó, người thân về, việc mới mở ra. Không dùng điểm hay sao.
 - Còn việc trước Tết chưa làm thì nhắc trước khi đón giao thừa (`conSot`, `nhacSot` trong `src/engine/menu.js`), chỉ nhắc chứ không chặn.
 - Việc nhiều bước nhớ số bước đã xong ở `sv.buoc[id]`. Xong cả việc thì xoá đi.
-- Lượt đang chơi nằm ở `don-nha` như cũ, lượt của các tên khác nằm ở `don-nha-khac`. Chỉ lưu trên máy của người chơi, không gửi đi đâu.
+- Lượt đang chơi nằm ở `don-nha` như cũ, lượt của các tên khác nằm ở `don-nha-khac`. Chỉ lưu trên máy của người chơi, không gửi đi đâu. Đo lường chỉ gửi mã việc, miền, thời gian và nguồn tới, không gửi tên nhà.
 - Việc này không gọi mã của việc kia. Đồ dùng chung nằm ở `src/san/`, `src/living-room/`, `src/art/`.
 - Khác nhau giữa hai miền: trong `content/days.js` viết `['Bắc','Nam']`, trong mã dùng `v2('Bắc','Nam')` hoặc `VUNG.bac`.
 - Đàn là thú vui lúc rảnh, không thuộc việc Tết: chỉ mở từ lối "Phòng đàn" nhỏ trong cảnh nhà ở bìa, xong việc không mời đàn.
