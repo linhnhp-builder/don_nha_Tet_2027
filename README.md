@@ -35,7 +35,7 @@ node tests/play.mjs goi-banh bac  # chỉ thử một việc
 1. Tăng `version` trong `package.json` và `package-lock.json`, thêm mục mới lên đầu `CHANGELOG.md`, ghi theo từng màn.
 2. Có màn mới hoặc đổi nhiều thì viết `docs/release/<bản>.md` kèm ảnh trước và sau.
 3. Chạy `npm test` và `npm run qc`, gộp vào `main`. Cloudflare Pages tự deploy.
-4. Mở https://don-nha-don-tet.pages.dev/version.json xem đúng số bản chưa, rồi tạo Release trên GitHub.
+4. Mở https://tet.linhnguyen.work/version.json xem đúng số bản chưa, rồi tạo Release trên GitHub.
 
 Tiêu đề và mô tả khi chia sẻ link nằm ở `src/page.html`, ảnh là `src/web/anh-chia-se.jpg`.
 

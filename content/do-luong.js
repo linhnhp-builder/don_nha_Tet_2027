@@ -2,4 +2,4 @@
 // Để trống thì game không tải Google và không gửi gì.
 const GA_ID='G-FWP2SZKTGF';
 // chỉ gửi số khi chạy đúng các tên miền này. Có tên miền riêng thì thêm vào
-const GA_MIEN=['don-nha-don-tet.pages.dev'];
+const GA_MIEN=['tet.linhnguyen.work','don-nha-don-tet.pages.dev'];

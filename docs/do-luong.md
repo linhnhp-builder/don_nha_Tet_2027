@@ -7,14 +7,14 @@ Trạng thái 1/1/2027: bản 3.3.1, nhánh `do-luong/ga4-utm`, mã GA4 `G-FWP2S
 
 | Gửi ở đâu | Link |
 |---|---|
-| Nhóm thử game, qua Zalo | `https://don-nha-don-tet.pages.dev/?utm_source=zalo&utm_medium=social&utm_campaign=thu-nghiem` |
-| Nhóm thử game, qua Messenger | `https://don-nha-don-tet.pages.dev/?utm_source=messenger&utm_medium=social&utm_campaign=thu-nghiem` |
-| Bài đăng Facebook cá nhân | `https://don-nha-don-tet.pages.dev/?utm_source=facebook&utm_medium=social&utm_campaign=ra-mat&utm_content=bai-ca-nhan` |
-| Bài trong nhóm Facebook | `https://don-nha-don-tet.pages.dev/?utm_source=facebook&utm_medium=social&utm_campaign=ra-mat&utm_content=ten-nhom` |
-| Bio TikTok | `https://don-nha-don-tet.pages.dev/?utm_source=tiktok&utm_medium=social&utm_campaign=ra-mat&utm_content=bio` |
-| Bio hoặc story Instagram | `https://don-nha-don-tet.pages.dev/?utm_source=instagram&utm_medium=social&utm_campaign=ra-mat&utm_content=bio` |
-| LinkedIn | `https://don-nha-don-tet.pages.dev/?utm_source=linkedin&utm_medium=social&utm_campaign=ra-mat` |
-| Mã QR in ra | `https://don-nha-don-tet.pages.dev/?utm_source=qr&utm_medium=offline&utm_campaign=ra-mat` |
+| Nhóm thử game, qua Zalo | `https://tet.linhnguyen.work/?utm_source=zalo&utm_medium=social&utm_campaign=thu-nghiem` |
+| Nhóm thử game, qua Messenger | `https://tet.linhnguyen.work/?utm_source=messenger&utm_medium=social&utm_campaign=thu-nghiem` |
+| Bài đăng Facebook cá nhân | `https://tet.linhnguyen.work/?utm_source=facebook&utm_medium=social&utm_campaign=ra-mat&utm_content=bai-ca-nhan` |
+| Bài trong nhóm Facebook | `https://tet.linhnguyen.work/?utm_source=facebook&utm_medium=social&utm_campaign=ra-mat&utm_content=ten-nhom` |
+| Bio TikTok | `https://tet.linhnguyen.work/?utm_source=tiktok&utm_medium=social&utm_campaign=ra-mat&utm_content=bio` |
+| Bio hoặc story Instagram | `https://tet.linhnguyen.work/?utm_source=instagram&utm_medium=social&utm_campaign=ra-mat&utm_content=bio` |
+| LinkedIn | `https://tet.linhnguyen.work/?utm_source=linkedin&utm_medium=social&utm_campaign=ra-mat` |
+| Mã QR in ra | `https://tet.linhnguyen.work/?utm_source=qr&utm_medium=offline&utm_campaign=ra-mat` |
 
 **Luật đặt tên:** chữ thường, không dấu, nối bằng gạch ngang.
 - `utm_source`: nơi đặt link.
@@ -51,7 +51,7 @@ Không gửi tên nhà. Đã tắt phần quảng cáo của Google. GA có đ�
 | 3. Trong GA, Admin → Custom definitions: thêm dimension phạm vi Event `viec`, `mien`, `mo_trong`, `lam_lai`, `ban`, `loi`, và metric `giay`, `so_viec`. Làm trước khi gửi link, vì GA không tính ngược | Lin |
 | 4. Admin → Data retention: đổi 2 tháng thành 14 tháng | Lin |
 | 5. Gộp nhánh vào `main` | Lin |
-| 6. Trên máy của mình, mở `https://don-nha-don-tet.pages.dev/?noibo=1` một lần. Lượt của máy đó ghi là nội bộ và hiện ở DebugView. Bỏ bằng `?noibo=0` | Lin |
+| 6. Trên máy của mình, mở `https://tet.linhnguyen.work/?noibo=1` một lần. Lượt của máy đó ghi là nội bộ và hiện ở DebugView. Bỏ bằng `?noibo=0` | Lin |
 | 7. Thấy số chạy đúng rồi thì bật bộ lọc Internal Traffic trong Admin → Data filters, từ Testing sang Active | Lin |
 
 Người thử game **không** mở link `?noibo=1`, gửi họ link có `utm_campaign=thu-nghiem`.
