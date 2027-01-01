@@ -1,7 +1,7 @@
 # Dọn nhà đón Tết · Đo người chơi
 
 **Trả lời ba câu:** người chơi từ đâu tới, làm được mấy việc, bỏ ở việc nào.
-Trạng thái 1/1/2027: code xong trên nhánh `do-luong/ga4-utm`, chưa lên web, **còn thiếu mã GA4**.
+Trạng thái 1/1/2027: bản 3.3.1, nhánh `do-luong/ga4-utm`, mã GA4 `G-FWP2SZKTGF`. **Chờ gộp vào `main` để lên web.**
 
 ## 1. Link để gửi (gửi chỗ nào lấy link chỗ đó)
 
@@ -46,8 +46,8 @@ Không gửi tên nhà. Đã tắt phần quảng cáo của Google. GA có đ�
 
 | Bước | PIC |
 |---|---|
-| 1. Vào analytics.google.com, tạo property "Dọn nhà đón Tết", múi giờ Việt Nam, thêm Web stream `https://don-nha-don-tet.pages.dev` | Lin |
-| 2. Chép mã `G-...` gửi Claude, hoặc tự dán vào `GA_ID` trong `content/do-luong.js` | Lin |
+| 1. Tạo property và Web stream trong GA4 | Xong |
+| 2. Dán mã `G-FWP2SZKTGF` vào `content/do-luong.js`. Không dán thêm đoạn code GTM của Google, sẽ dễ đếm trùng | Xong |
 | 3. Trong GA, Admin → Custom definitions: thêm dimension phạm vi Event `viec`, `mien`, `mo_trong`, `lam_lai`, `ban`, `loi`, và metric `giay`, `so_viec`. Làm trước khi gửi link, vì GA không tính ngược | Lin |
 | 4. Admin → Data retention: đổi 2 tháng thành 14 tháng | Lin |
 | 5. Gộp nhánh vào `main` | Lin |
