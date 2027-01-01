@@ -9,11 +9,23 @@ function veCanh(c,bac){const p=Math.min(3,devicePixelRatio||1),b=c.getBoundingCl
   const S0=Math.min(w,h*1.5);nhanh(w+6,h*.12,Math.PI*.9,S0*.86,S0*.034,2);nhanh(w+6,h*.5,Math.PI*1.06,S0*.42,S0*.02,2);
   for(const[X,Y]of K)if((Y<h*.6||X>w*.66)&&r()<.72)TET.hoa(x,X+(r()-.5)*12,Y+(r()-.5)*12,S0*(.022+r()*r()*.05),bac,r()*6)}
 function veChon(){document.querySelectorAll('#mien canvas').forEach((c,i)=>TET.hoa(c.getContext('2d'),36,38,33,!i));if(!$('chon').hidden)document.querySelectorAll('#chon canvas').forEach((c,i)=>veCanh(c,!i))}
-const vao=i=>{chang=DAY[i].gd;DAY[i].viec?go(i):eve()};
+const vao=i=>{if(DAY[i].id==='giao-thua'&&!sv.done['giao-thua']&&conSot().length){nhacSot();return}chang=DAY[i].gd;DAY[i].viec?go(i):eve()};
+// việc trước Tết chưa làm (không tính việc còn khoá): bấm đón giao thừa thì nhắc trước, không chặn. Đón rồi thì thôi nhắc
+const conSot=()=>DAY.map((d,i)=>i).filter(i=>DAY[i].gd==='truoc'&&!sv.done[DAY[i].id]&&!conKhoa(DAY[i]));
+function nhacSot(){const L=conSot(),di=i=>{$('sot').hidden=true;vao(i)},ol=$('dssot');ol.innerHTML='';
+ $('sotnoi').textContent=`Còn ${L.length} việc trước giao thừa. `+(L.some(i=>DAY[i].id==='quet-nha')?'Mùng Một kiêng quét nhà, làm luôn cho kịp nha.':'Làm nốt rồi đón năm mới cho trọn nha.');
+ for(const i of L){const li=document.createElement('li'),b=document.createElement('button'),m=document.createElement('img'),s=document.createElement('span');m.alt='';m.draggable=false;m.src=anhViec(DAY[i].id);s.textContent=tx(DAY[i].n);b.append(m,s);b.onclick=mo(()=>di(i));li.append(b);ol.append(li)}
+ $('sotlam').textContent='Làm trước: '+tx(DAY[L[0]].n);$('sotlam').onclick=mo(()=>di(L[0]));$('sotdon').onclick=mo(()=>{$('sot').hidden=true;chang='trong';eve()});$('sot').hidden=false;ol.scrollTop=0}
+$('sot').onclick=e=>{if(e.target===$('sot'))$('sot').hidden=true};
 // việc mới mở khi người thân về. Mười bảy việc đầu không bao giờ khoá
 const conKhoa=d=>!!d.mo&&!sv.done[d.mo]&&!sv.done[d.id];
 const mo=f=>()=>{if(busy)return;audio();ac?.resume();f()};
-function chonMien(v){sv.mien=VUNG.v=v;store.set();document.body.dataset.mien=v;$('chon').hidden=true;if(ren&&document.body.classList.contains('ready'))st==='pho'?raPho():backdrop();list();if(st==='pho'&&!sv.ten)hoiTen()}
+// hỏi miền trước, rồi mới hỏi tên. Người mới chơi chung máy cũng được hỏi, chưa đụng tới lượt của người đang chơi
+function hoiMien(){say('');ghost();$('pho').hidden=$('ten').hidden=$('nguoi').hidden=true;$('chonlui').hidden=!nhaMoi;$('chon').hidden=false;veChon()}
+const veMien=()=>{VUNG.v=sv.mien==='bac'?'bac':'nam';document.body.dataset.mien=VUNG.v};
+function chonMien(v){const hoi=!$('chon').hidden,lam=()=>{VUNG.v=v;if(!nhaMoi){sv.mien=v;store.set()}document.body.dataset.mien=v;$('chon').hidden=true;if(ren&&document.body.classList.contains('ready'))st==='pho'?raPho():backdrop();list();if(hoi)hoiTen()};
+  // phố của miền này chưa dựng thì máy mất một lúc: che lại và báo cho người chơi biết
+  if(st==='pho'&&!PHO.CO[v])fade(lam,['Chờ xíu nha',v==='bac'?'Tết Bắc':'Tết Nam',v==='bac'?'Đang bày cành đào ra phố':'Đang bày chậu mai ra hẻm']);else lam()}
 function list(){
   document.body.dataset.mien=VUNG.v;
   const nx=DAY.findIndex(d=>!sv.done[d.id]&&!conKhoa(d));
@@ -21,7 +33,7 @@ function list(){
   const tab=$('tabs');tab.innerHTML='';
   for(const[k,n]of GD){const L=DAY.filter(d=>d.gd===k),b=document.createElement('button');b.setAttribute('role','tab');b.setAttribute('aria-selected',k===chang);b.innerHTML='<span></span><small></small>';b.children[0].textContent=n;b.children[1].textContent=`${L.filter(d=>sv.done[d.id]).length}/${L.length}`;b.onclick=()=>{chang=k;list();$('rows').scrollTop=0};tab.append(b)}
   const ol=$('rows');ol.innerHTML='';let k=0;
-  DAY.forEach((d,i)=>{if(d.gd!==chang)return;const dn=!!sv.done[d.id],li=document.createElement('li'),b=document.createElement('button');li.style.setProperty('--k',k++);b.className=dn?'xong':i===nx?'toi':'';b.dataset.id=d.id;b.innerHTML='<img alt="" draggable="false"><i></i><span></span>';const[im,ng,ten]=b.children,a=anhViec(d.id);if(a)im.src=a;ng.textContent=d.mo?'Tất niên':d.d[0]==='M'?'Mùng '+d.d.slice(1):d.d==='Đêm'?'Đêm 29':d.d+' Chạp';ten.textContent=tx(d.n);b.setAttribute('aria-label',`${tx(d.ngay)}: ${tx(d.n)}${dn?', đã xong':''}`);if(conKhoa(d)){b.className='khoa';b.disabled=true;const s=document.createElement('small');s.textContent=d.khoa;ten.append(s);b.setAttribute('aria-label',`${tx(d.n)}: chưa mở. ${d.khoa}`)}else if(!dn&&sv.buoc[d.id]){const s=document.createElement('small');s.textContent='Đang làm dở';ten.append(s)}else if(!dn&&d.mo){const s=document.createElement('small');s.textContent='Mới mở';ten.append(s)}b.onclick=mo(()=>vao(i));li.append(b);ol.append(li)});
+  DAY.forEach((d,i)=>{if(d.gd!==chang)return;const dn=!!sv.done[d.id],li=document.createElement('li'),b=document.createElement('button');li.style.setProperty('--k',k++);b.className=dn?'xong':i===nx?'toi':'';b.dataset.id=d.id;b.innerHTML='<img alt="" draggable="false"><i></i><span></span>';const[im,ng,ten]=b.children,a=anhViec(d.id);if(a)im.src=a;ng.textContent=d.mo?'Tất niên':d.d[0]==='M'?'Mùng '+d.d.slice(1):d.d==='Đêm'?'Đêm 29':d.d+' Chạp';ten.textContent=tx(d.n);b.setAttribute('aria-label',`${tx(d.ngay)}: ${tx(d.n)}${dn?', đã xong':''}`);if(conKhoa(d)){b.className='khoa';b.disabled=true;const s=document.createElement('small');s.textContent=d.khoa;ten.append(s);b.setAttribute('aria-label',`${tx(d.n)}: chưa mở. ${d.khoa}`)}else if(!dn&&sv.buoc[d.id]){const s=document.createElement('small');s.textContent='Đang làm dở';ten.append(s)}else if(!dn&&d.mo){const s=document.createElement('small');s.textContent='Mới mở';ten.append(s)}else if(!dn&&d.id==='giao-thua'&&conSot().length){const s=document.createElement('small');s.textContent=`Còn ${conSot().length} việc chưa dọn`;ten.append(s)}b.onclick=mo(()=>vao(i));li.append(b);ol.append(li)});
   if(Object.keys(sv.done).length){const li=document.createElement('li');li.className='het';li.style.setProperty('--k',k);li.append(nutXoa);ol.append(li)}
   const t=$('tiep');t.hidden=nx<0;if(nx>=0){t.textContent=(Object.keys(sv.done).length?'Làm tiếp: ':'Bắt đầu: ')+tx(DAY[nx].n);t.onclick=mo(()=>vao(nx))}
   $('nutdan').onclick=mo(()=>{$('list').hidden=true;$('back').hidden=false;const n=NHAC.findIndex((_,i)=>!sv.dan[i]);toPiano(n<0?0:n)});
