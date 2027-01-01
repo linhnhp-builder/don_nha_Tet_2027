@@ -23,7 +23,7 @@ $('sot').onclick=e=>{if(e.target===$('sot'))$('sot').hidden=true};
 const conKhoa=d=>!!d.mo&&!sv.done[d.mo]&&!sv.done[d.id];
 const mo=f=>()=>{if(busy)return;audio();ac?.resume();f()};
 // hỏi miền trước, rồi mới hỏi tên. Người mới chơi chung máy cũng được hỏi, chưa đụng tới lượt của người đang chơi
-function hoiMien(){say('');ghost();$('pho').hidden=$('ten').hidden=$('nguoi').hidden=true;$('chonlui').hidden=!nhaMoi;$('chon').hidden=false;veChon()}
+function hoiMien(){say('');ghost();$('pho').hidden=$('ten').hidden=$('nguoi').hidden=true;$('chonlui').hidden=!nhaMoi;$('loimoi').textContent=nhaMoi?'':loiRu();$('chon').hidden=false;veChon()}
 const veMien=()=>{VUNG.v=sv.mien==='bac'?'bac':'nam';document.body.dataset.mien=VUNG.v};
 function chonMien(v){const hoi=!$('chon').hidden,lam=()=>{VUNG.v=v;if(!nhaMoi){sv.mien=v;store.set()}document.body.dataset.mien=v;$('chon').hidden=true;if(ren&&document.body.classList.contains('ready'))st==='pho'?raPho():backdrop();list();if(hoi)hoiTen()};
   // phố của miền này chưa dựng thì máy mất một lúc: che lại và báo cho người chơi biết
@@ -37,7 +37,7 @@ function list(){
   const ol=$('rows');ol.innerHTML='';let k=0;
   DAY.forEach((d,i)=>{if(d.gd!==chang)return;const dn=!!sv.done[d.id],li=document.createElement('li'),b=document.createElement('button');li.style.setProperty('--k',k++);b.className=dn?'xong':i===nx?'toi':'';b.dataset.id=d.id;b.innerHTML='<img alt="" draggable="false"><i></i><span></span>';const[im,ng,ten]=b.children,a=anhViec(d.id);if(a)im.src=a;ng.textContent=d.mo?'Tất niên':d.d[0]==='M'?'Mùng '+d.d.slice(1):d.d==='Đêm'?'Đêm 29':d.d+' Chạp';ten.textContent=tx(d.n);b.setAttribute('aria-label',`${tx(d.ngay)}: ${tx(d.n)}${dn?', đã xong':''}`);if(conKhoa(d)){b.className='khoa';b.disabled=true;const s=document.createElement('small');s.textContent=d.khoa;ten.append(s);b.setAttribute('aria-label',`${tx(d.n)}: chưa mở. ${d.khoa}`)}else if(!dn&&sv.buoc[d.id]){const s=document.createElement('small');s.textContent='Đang làm dở';ten.append(s)}else if(!dn&&d.mo){const s=document.createElement('small');s.textContent='Mới mở';ten.append(s)}else if(!dn&&d.id==='giao-thua'&&conSot().length){const s=document.createElement('small');s.textContent=`Còn ${conSot().length} việc chưa dọn`;ten.append(s)}b.onclick=mo(()=>vao(i));li.append(b);ol.append(li)});
   {const li=document.createElement('li');li.className='het';li.style.setProperty('--k',k);if(Object.keys(sv.done).length)li.append(nutXoa);nutThem.textContent=dsKhac().length?'Đổi người chơi':'Thêm người chơi khác';li.append(nutThem);ol.append(li)}
-  const t=$('tiep');t.hidden=nx<0;if(nx>=0){t.textContent=(Object.keys(sv.done).length?'Làm tiếp: ':'Bắt đầu: ')+tx(DAY[nx].n);t.onclick=mo(()=>vao(nx))}
+  const t=$('tiep');t.hidden=nx<0;if(nx>=0){t.textContent=(Object.keys(sv.done).length?'Làm tiếp: ':'Bắt đầu: ')+tx(DAY[nx].n);t.onclick=mo(()=>vao(nx))}else{t.hidden=false;t.textContent='Làm thiệp hết Tết';t.onclick=mo(()=>{$('list').hidden=true;moThiep('het')})}
   $('nutdan').onclick=mo(()=>{$('list').hidden=true;$('back').hidden=false;const n=NHAC.findIndex((_,i)=>!sv.dan[i]);toPiano(n<0?0:n)});
 }
 function leave(){$('mung').innerHTML='';ghiBuoc();thoai();pid=null;showMarks(null);ghost();btn('');say('');late.length=0;ev=[];tws.length=0;if(P){P.L.forEach(q=>q.pr&&q.pr.o.parent?.remove(q.pr.o));P=null}bits.splice(0).forEach(q=>scene.remove(q));orb.visible=false;trail.forEach(q=>q.visible=false);orbL.color.set('#ffc46b');orbL.distance=3.6;CH?.leave?.();CH=null}

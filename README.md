@@ -19,6 +19,8 @@ node tests/play.mjs goi-banh bac  # chỉ thử một việc
 | Phòng ngủ: bốn bước, làm dở thì lần sau làm tiếp | `src/chores/don-giuong/` (`index.js` các bước, `do-phong.js` đồ đạc, `giuong.js` bước dọn giường) | `node tests/qc.mjs moi` |
 | Nấu ăn với mẹ | `src/chores/nau-an/` | `node tests/play.mjs nau-an bac`, rồi `nam` |
 | Nhạc ngoài phố | `src/engine/nhac.js`, file `src/web/nhac-pho.mp3` | Nghe thử, `node tests/qc.mjs web` |
+| Câu chúc trên thiệp, link gửi đi | `content/loi-chuc.js` | `node tests/qc.mjs gui` |
+| Thiệp, nút gửi, Rủ bạn, lời mời | `src/engine/thiep.js` | `node tests/qc.mjs gui` |
 | Màn chờ lúc mở game | Đầu `<body>` trong `src/page.html` (`#cho`), các mốc `choToi` trong `src/engine/boot.js` | `node tests/qc.mjs web` |
 | Đổi người chơi, mỗi tên một lượt | `src/engine/nguoi-choi.js` | `node tests/qc.mjs moi` |
 | Phòng khách, đồ đạc, cây đào và cây mai | `src/living-room/`, `src/art/rooms.js` | Kê nhà, quét, lau, giao thừa |

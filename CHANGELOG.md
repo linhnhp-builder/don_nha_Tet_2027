@@ -4,6 +4,13 @@ Bản mới nhất ở trên cùng. Ngày theo giờ Việt Nam. Xem bản nào 
 
 Cách đánh số `X.Y.Z`: X khi làm lại lớn, Y khi có màn hoặc việc mới, Z khi sửa nhỏ.
 
+## 3.5.0 · 1/1/2027 · chưa lên web
+Ảnh từng màn: [docs/release/3.5.0.md](docs/release/3.5.0.md).
+- **Thiệp nhà mình (mới):** xem xong pháo hoa giao thừa thì làm được thiệp có ảnh mặt tiền nhà, biển tên, câu chúc theo miền. Xong hết mọi việc thì có thiệp hết Tết.
+- **Gửi thiệp:** mở bảng chia sẻ của điện thoại. Máy không hỗ trợ thì nhấn giữ thiệp để lưu ảnh và chép link.
+- **Góc phố:** nút "Rủ bạn" gửi link game.
+- **Người nhận mở link:** thấy "Nhà Bà Nội rủ bạn dọn nhà đón Tết" ở màn chọn miền.
+
 ## 3.4.0 · 1/1/2027 · chưa lên web
 Ảnh trước và sau: [docs/release/3.4.0.md](docs/release/3.4.0.md).
 - **Màn chờ (mới):** "Tết cận rồi, chờ xíu nha!", cây chổi quét sân theo phần đã tải. Hiện ngay khi trang vừa mở, thay cho màn trắng rồi đỏ trơn. Mạng chậm thì có câu báo, mở hỏng thì có nút Mở lại.

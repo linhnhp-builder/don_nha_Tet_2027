@@ -40,5 +40,6 @@ for(const k of WHICH==='tat-ca'?IDS:WHICH.split(',')){await Q(k=>G.vao(G.idx(k))
  const xem=await Q(k=>G.coXem(k),k);if(xem){for(let i=0;i<24&&await Q(()=>G.st!=='ngam'||document.getElementById('go').hidden);i++)await p.step(.5);console.log('  về phòng khách |',await p.hint(),'|',await Q(()=>document.getElementById('go').textContent));await anh(k+'-ve');if(await p.st()!=='ngam'){bad++;console.log('  HỎNG: xong việc chưa về phòng khách')}}
 
  // đàn không thuộc việc Tết: xong việc chỉ có nút việc kế tiếp
- const n=await Q(()=>[document.getElementById('go').hidden,document.getElementById('go2').hidden,document.getElementById('go2').textContent]);const moi=await Q(k=>G.DAY.some(d=>d.mo===k),k);if(n[0]||n[1]===moi){bad++;console.log('  HỎNG: nút sau khi xong',n)}}
+ const n=await Q(()=>[document.getElementById('go').hidden,document.getElementById('go2').hidden,document.getElementById('go2').textContent]);const moi=await Q(k=>G.DAY.some(d=>d.mo===k),k);const hai=moi||k==='giao-thua'||await Q(()=>/thiệp/.test(document.getElementById('go').textContent)); // có thiệp thì có thêm nút thứ hai
+ if(n[0]||n[1]===hai){bad++;console.log('  HỎNG: nút sau khi xong',n)}}
 console.log('lỗi',p.errs.length,await Q(()=>JSON.stringify(G.sv())));if(p.errs.length||bad)process.exitCode=1;await p.b.close();
