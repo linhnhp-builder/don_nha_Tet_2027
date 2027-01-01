@@ -23,7 +23,7 @@ const DAY=[
     n:['Thả cá chép','Đưa ông Táo'],
     l:['Ba con cá chở ba vị Táo về trời.','Bộ cò bay, ngựa chạy đưa ông Táo về trời.'],
     x:['Thả cá thôi, túi ni lông mang về nhé.','Ông Táo đi rồi, đêm giao thừa rước về.'],
-    ve:'Treo lịch bloc, đếm từng ngày tới Tết.',
+    ve:'Treo lịch, đếm từng ngày tới Tết.',
     ch:[[58,62,65,69],[52,55,60,67]], b:[34,36]
   },
   {
