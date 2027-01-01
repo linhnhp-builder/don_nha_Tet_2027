@@ -35,6 +35,12 @@ giay(v=1){if(!ac)return;const t=now();hiss(t,.09,1900,.7,.2*v);osc(150,t,.12,env
 goc(v=1){if(!ac)return;const t=now();osc(140,t,.22,env(t,.003,.42*v,.22,.2),'sine',62);hiss(t,.08,420,.8,.3*v,'lowpass')},
 vai(v=1){if(!ac)return;hiss(now(),.34,620,.5,.3*v);hiss(now()+.05,.2,1800,.5,.07*v)},
 chuong(){if(!ac)return;const t=now(),f=262;for(const[k,a,d]of[[.5,.1,5],[1,.2,6],[1.19,.08,4],[1.5,.05,3.4],[2,.12,4.4],[2.51,.05,2.4],[3.01,.04,2],[4.2,.025,1.2]])osc(f*k,t,d,env(t,.004,a*.6,d,.7))},
+// tiếng mẹ nói qua điện thoại: mấy âm ngắn lên xuống, không thành lời. n: số tiếng
+noi(n){if(!ac)return;const t=now();for(let i=0;i<n;i++){const q=t+i*.12,f=250+Math.random()*130,c=i===n-1;osc(f,q,.1,env(q,.014,.13,.1,.12),'triangle',c?f*1.5:f*(.85+Math.random()*.3));osc(f*2.02,q,.08,env(q,.014,.035,.08,.1),'sine')}},
+// chuông điện thoại reo hai tiếng
+chuong0(){if(!ac)return;const t=now();for(const a of[0,.32])for(let i=0;i<4;i++){const q=t+a+i*.055;osc(i%2?988:1319,q,.05,env(q,.004,.08,.06,.15),'sine')}},
+// dê kêu be be
+de(v=1){if(!ac)return;const t=now(),f0=430+Math.random()*130;for(let i=0;i<7;i++){const q=t+i*.062;osc(f0*(1+.05*(i%2))*(1-i*.012),q,.05,env(q,.008,.085*v,.055,.15),'sawtooth')}},
 meo(){if(!ac)return;const t=now(),f=ac.createBiquadFilter(),o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(520,t);o.frequency.linearRampToValueAtTime(730,t+.13);o.frequency.linearRampToValueAtTime(430,t+.46);f.type='bandpass';f.Q.value=3.4;f.frequency.setValueAtTime(900,t);f.frequency.linearRampToValueAtTime(1900,t+.16);f.frequency.linearRampToValueAtTime(900,t+.46);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.24,t+.06);g.gain.linearRampToValueAtTime(0,t+.48);o.connect(f);f.connect(g);g.connect(dry);g.connect(wet);o.start(t);o.stop(t+.5)},
 phao(t,v=1){if(!ac)return;hiss(t,.7,190,.6,.8*v,'lowpass',.5);hiss(t+.1,.9,5200,.5,.05*v,'bandpass',.5)}};
 const buzz=n=>{try{LOW&&!MAN&&navigator.vibrate?.(n)}catch{}};

@@ -26,7 +26,7 @@ function list(){
   const t=$('tiep');t.hidden=nx<0;if(nx>=0){t.textContent=(Object.keys(sv.done).length?'Làm tiếp: ':'Bắt đầu: ')+tx(DAY[nx].n);t.onclick=mo(()=>vao(nx))}
   $('nutdan').onclick=mo(()=>{$('list').hidden=true;$('back').hidden=false;const n=NHAC.findIndex((_,i)=>!sv.dan[i]);toPiano(n<0?0:n)});
 }
-function leave(){$('mung').innerHTML='';ghiBuoc();pid=null;sqStop();showMarks(null);ghost();btn('');say('');late.length=0;ev=[];tws.length=0;if(P){P.L.forEach(q=>q.pr&&q.pr.o.parent?.remove(q.pr.o));P=null}bits.splice(0).forEach(q=>scene.remove(q));orb.visible=false;trail.forEach(q=>q.visible=false);orbL.color.set('#ffc46b');orbL.distance=3.6;CH?.leave?.();CH=null}
+function leave(){$('mung').innerHTML='';ghiBuoc();thoai();pid=null;sqStop();showMarks(null);ghost();btn('');say('');late.length=0;ev=[];tws.length=0;if(P){P.L.forEach(q=>q.pr&&q.pr.o.parent?.remove(q.pr.o));P=null}bits.splice(0).forEach(q=>scene.remove(q));orb.visible=false;trail.forEach(q=>q.visible=false);orbL.color.set('#ffc46b');orbL.distance=3.6;CH?.leave?.();CH=null}
 const phongCua=d=>Array.isArray(d.phong)?tx(d.phong):d.phong;
 function go(i){$('list').hidden=true;$('back').hidden=false;const d=DAY[i];fade(()=>{leave();cur=i;D=d;pi=0;viecMoi='';st='viec';CH=CHORE[d.viec]();light(phongCua(d));camera(0);try{ren.compile(scene,cam)}catch{}sqStart(null,.62,()=>0);wait(.45,()=>CH?.begin())},[tx(d.ngay),tx(d.n),tx(d.l),anhViec(d.id)],1350)}
 function home(){fade(()=>{leave();cur=-1;st='list';backdrop();list();$('list').hidden=false;$('back').hidden=true})}

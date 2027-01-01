@@ -29,7 +29,7 @@ const DAY=[
   {
     id:'rua-chen', gd:'truoc', d:'23', ngay:'23 tháng Chạp', viec:'rua-chen', phong:'bep',
     n:['Rửa bát','Rửa chén'],
-    l:['Cúng ông Táo xong còn năm món.','Cúng ông Táo xong còn năm món.'],
+    l:['Cúng ông Táo xong còn năm món. Có mấy chú dê ngồi xem.','Cúng ông Táo xong còn năm món. Có mấy chú dê ngồi coi.'],
     x:['Bát đĩa sạch bong, chờ cỗ Tết.','Chén dĩa sạch bong, chờ mâm cơm Tết.'],
     cau:[69,0,72,74,0,72,69,0],
     ch:[[53,57,60,64],[50,57,60,65]], b:[41,38]
