@@ -22,5 +22,5 @@ function treoBien(){let n=gonTen($('oten').value);if(nhaMoi){nhaMoi=false;const 
 $('oten').oninput=thuTen;$('ten').onsubmit=e=>e.preventDefault();
 // gọi thẳng từ nút, không qua gửi biểu mẫu: khung xem trước chặn gửi biểu mẫu. Gõ Enter cũng đi qua nút này
 $('tren').onclick=e=>{e.preventDefault();treoBien()};
-$('pvao').onclick=()=>vaoNha();$('huy').onclick=$('chonlui').onclick=()=>{if(busy)return;nhaMoi=false;$('oten').blur();$('ten').hidden=$('chon').hidden=true;veMien();raPho();hienNguoi()};$('pdoi').onclick=()=>{if(!busy)hoiTen()};$('rapho').onclick=()=>{if(!busy)fade(raPho)};
+$('pvao').onclick=()=>vaoNha();$('huy').onclick=$('chonlui').onclick=()=>{if(busy)return;nhaMoi=false;$('oten').blur();$('ten').hidden=$('chon').hidden=true;veMien();raPho();if(dsKhac().length)hienNguoi()};$('pdoi').onclick=()=>{if(!busy)hoiTen()};$('rapho').onclick=()=>{if(!busy)fade(raPho)};
 document.querySelectorAll('#mien2 button').forEach(b=>b.onclick=()=>{if(!busy)chonMien(b.dataset.v)});

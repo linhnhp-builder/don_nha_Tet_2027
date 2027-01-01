@@ -10,6 +10,9 @@ Cách đánh số `X.Y.Z`: X khi làm lại lớn, Y khi có màn hoặc việc 
 - **Chọn Tết Bắc, Tết Nam:** ai chưa đặt tên nhà đều được hỏi miền trước, kể cả người từng chơi bản cũ. Bấm "+ Người mới" cũng được hỏi. Lúc dựng phố của miền vừa chọn có thẻ báo chờ.
 - **Đón giao thừa:** còn việc trước Tết chưa làm thì có tờ nhắc "Nhà chưa dọn xong!" kèm các việc còn sót, bấm vào là làm luôn. Vẫn muốn đón thì bấm "Cứ đón giao thừa". Thẻ giao thừa ghi còn mấy việc.
 - **Làm xong một việc:** việc bị bỏ qua lúc trước được mời lại ("Còn sót: Quét nhà") thay vì mời thẳng giao thừa.
+- **Góc phố:** bỏ nút "Đổi người chơi" cho đỡ lẫn với "Đổi tên".
+- **Mở lại game:** máy chỉ có một tên thì vào thẳng góc phố. Có từ hai tên mới hỏi "Ai chơi lượt này?".
+- **Danh sách việc:** cuối danh sách có "Thêm người chơi khác", máy có từ hai tên thì là "Đổi người chơi".
 - **Mở trong Zalo, Messenger trên Android:** bỏ khoảng trống thừa ở mép trên. Máy để chữ to thì nút không đè lên nhau ở góc phố, danh sách việc, Ai chơi lượt này.
 - **Góc phố:** nhạc tải sẵn trong lúc chờ. Tải hỏng thì tự thử lại. Có cuộc gọi hoặc qua app khác rồi quay lại, chạm một cái là có nhạc lại. iPhone đời cũ đang gạt im lặng vẫn có tiếng.
 
