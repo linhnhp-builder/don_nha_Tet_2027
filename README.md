@@ -18,6 +18,7 @@ node tests/play.mjs goi-banh bac  # chỉ thử một việc
 | Một việc | `src/chores/<việc>/` | Việc đó, cả hai miền |
 | Phòng ngủ: bốn bước, làm dở thì lần sau làm tiếp | `src/chores/don-giuong/` (`index.js` các bước, `do-phong.js` đồ đạc, `giuong.js` bước dọn giường) | `node tests/qc.mjs moi` |
 | Nấu ăn với mẹ | `src/chores/nau-an/` | `node tests/play.mjs nau-an bac`, rồi `nam` |
+| Nhạc ngoài phố | `src/engine/nhac.js`, file `src/web/nhac-pho.mp3` | Nghe thử |
 | Đổi người chơi, mỗi tên một lượt | `src/engine/nguoi-choi.js` | `node tests/qc.mjs moi` |
 | Phòng khách, đồ đạc, cây đào và cây mai | `src/living-room/`, `src/art/rooms.js` | Kê nhà, quét, lau, giao thừa |
 | Món Tết hiện trong phòng khách sau mỗi việc, cảnh về ngắm nhà | `src/living-room/do-tet.js` | `node tests/qc.mjs phong` |
