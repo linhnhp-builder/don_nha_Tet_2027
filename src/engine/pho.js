@@ -9,7 +9,7 @@ function raPho(){leave();cur=-1;st='pho';nhacPho(true);const toi=denPhong()==='l
   // chạm bất cứ chỗ nào trên nhà mình, từ thềm lên tới mái
   const O2=(x,y,z)=>scr(V(400+x,y,z)),trong=p=>{const a=O2(-PHO.NW-.3,7.4,0),b=O2(PHO.NW+.3,0,2.2);return p.x>Math.min(a.x,b.x)&&p.x<Math.max(a.x,b.x)&&p.y>a.y&&p.y<b.y};
   CH={T:{trong,cua:V(400,1.8,.3)},down(p){if($('nguoi').hidden&&trong(p))vaoNha()}}}
-function vaoNha(ngay){if(busy||st!=='pho')return;nhacPho(false);const vao1=()=>{$('ten').hidden=$('nguoi').hidden=$('pho').hidden=true;leave();st='list';backdrop();list();$('list').hidden=false};if(ngay===1){vao1();return}
+function vaoNha(ngay){if(busy||st!=='pho')return;const vao1=()=>{nhacPho(false);$('ten').hidden=$('nguoi').hidden=$('pho').hidden=true;leave();st='list';backdrop();list();$('list').hidden=false};if(ngay===1){vao1();return}
   audio();ac?.resume();busy=true;say('');ghost();$('pho').hidden=true;PHO.nhuong();S.goc(.8);S.vai(.8);buzz(10);look('phovao');wait(.75,()=>{fade(vao1,daVe?0:['Về tới nhà rồi',tenNha(),v2('Cửa mở sẵn đấy. Vào dọn nhà đón Tết thôi.','Cửa mở sẵn đó. Vô dọn nhà đón Tết thôi.')],daVe?0:1500);daVe=true})}
 // ---- đặt tên nhà: tấm biển trong khung gõ chữ và tấm biển ngoài phố đổi cùng lúc
 function hoiTen(){const o=$('oten');say('');ghost();$('pho').hidden=true;$('ten').hidden=false;o.value=nhaMoi?'':gonTen(sv.ten);const L=$('goiy');L.innerHTML='';for(const n of TEN_NHA[VUNG.v]){const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{o.value=n;thuTen();S.go(74,.4)};L.append(b)}thuTen();khungPho(false)}
@@ -19,6 +19,8 @@ const timLuot=n=>[sv,...dsKhac()].find(q=>q.ten&&cungTen(q.ten,n));
 function treoBien(){let n=gonTen($('oten').value);if(nhaMoi){nhaMoi=false;const cu=n&&timLuot(n);if(!n){n='Mình';for(let i=2;timLuot(n);i++)n='Mình '+i}$('oten').blur();$('ten').hidden=true;audio();fade(()=>{if(cu!==sv)doiLuot(cu||{...moi(),mien:sv.mien,ten:n});raPho();PHO.vietTen(tenNha());S.xong()});return}
   // sửa tên nhà đang chơi: trùng tên người khác thì thêm số cho khỏi lẫn
   n=n||'Mình';if(dsKhac().some(q=>cungTen(q.ten,n))){const g=n.slice(0,13).trim();for(let i=2;dsKhac().some(q=>cungTen(q.ten,n));i++)n=g+' '+i}sv.ten=n;store.set();$('oten').blur();$('ten').hidden=true;$('pho').hidden=false;ghiTen();PHO.vietTen(tenNha());khungPho(false);audio();S.xong();for(let i=0;i<10;i++)spark(V(400+(i-4.5)*.42,5.1,1.9))}
-$('oten').oninput=thuTen;$('ten').onsubmit=e=>{e.preventDefault();treoBien()};
+$('oten').oninput=thuTen;$('ten').onsubmit=e=>e.preventDefault();
+// gọi thẳng từ nút, không qua gửi biểu mẫu: khung xem trước chặn gửi biểu mẫu. Gõ Enter cũng đi qua nút này
+$('tren').onclick=e=>{e.preventDefault();treoBien()};
 $('pvao').onclick=()=>vaoNha();$('huy').onclick=()=>{nhaMoi=false;$('oten').blur();$('ten').hidden=true;PHO.vietTen(tenNha());khungPho(false);hienNguoi()};$('pdoi').onclick=()=>{if(!busy)hoiTen()};$('rapho').onclick=()=>{if(!busy)fade(raPho)};
 document.querySelectorAll('#mien2 button').forEach(b=>b.onclick=()=>{if(!busy)chonMien(b.dataset.v)});
