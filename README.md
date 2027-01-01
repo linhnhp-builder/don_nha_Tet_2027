@@ -29,6 +29,15 @@ node tests/play.mjs goi-banh bac  # chỉ thử một việc
 | Cây đàn (tuỳ chọn), giao thừa | `src/evening/` | Rửa bát và giao thừa |
 | Máy quay, cảm ứng, tiếng, lưu, độ nét | `src/engine/` | Tất cả |
 
+## Ra bản mới
+
+1. Tăng `version` trong `package.json` và `package-lock.json`, thêm mục mới lên đầu `CHANGELOG.md`, ghi theo từng màn.
+2. Có màn mới hoặc đổi nhiều thì viết `docs/release/<bản>.md` kèm ảnh trước và sau.
+3. Chạy `npm test` và `npm run qc`, gộp vào `main`. Cloudflare Pages tự deploy.
+4. Mở https://don-nha-don-tet.pages.dev/version.json xem đúng số bản chưa, rồi tạo Release trên GitHub.
+
+Tiêu đề và mô tả khi chia sẻ link nằm ở `src/page.html`, ảnh là `src/web/anh-chia-se.jpg`.
+
 ## Luật
 
 - Mười bảy việc đầu không bao giờ khoá. Việc mới thì có `mo:'id-việc'` trong `content/days.js`: xong việc đó, người thân về, việc mới mở ra. Không dùng điểm hay sao.
