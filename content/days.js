@@ -48,7 +48,7 @@ const DAY=[
     n:'Dọn phòng ngủ',
     l:'Tối nay mẹ về, dọn cả phòng cho mẹ.',
     x:['Phòng sáng trưng, chăn gối thơm mùi nắng.','Phòng sáng trưng, mền gối thơm mùi nắng.'],
-    ve:'Mẹ về tới rồi!',
+    ve:'Mẹ về rồi, đang ở trong bếp.',
     cau:[69,0,72,0,74,72,0,69],
     ch:[[50,57,60,65],[52,57,60,64]], b:[38,33]
   },
