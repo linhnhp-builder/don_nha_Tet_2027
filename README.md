@@ -1,6 +1,6 @@
 # Dọn nhà đón Tết
 
-Game 3D trên điện thoại: mười bảy việc trước, trong và sau Tết. Chọn Tết Bắc (cây đào) hoặc Tết Nam (cây mai).
+Game 3D trên điện thoại: mười tám việc trước, trong và sau Tết. Mỗi người chơi một tên, mỗi tên một lượt riêng. Chọn Tết Bắc (cây đào) hoặc Tết Nam (cây mai).
 
 ```
 npm install
@@ -16,6 +16,9 @@ node tests/play.mjs goi-banh bac  # chỉ thử một việc
 |---|---|---|
 | Chữ, thứ tự việc, câu nhạc | `content/days.js` | Xem nhanh |
 | Một việc | `src/chores/<việc>/` | Việc đó, cả hai miền |
+| Phòng ngủ: bốn bước, làm dở thì lần sau làm tiếp | `src/chores/don-giuong/` (`index.js` các bước, `do-phong.js` đồ đạc, `giuong.js` bước dọn giường) | `node tests/qc.mjs moi` |
+| Nấu ăn với mẹ | `src/chores/nau-an/` | `node tests/play.mjs nau-an bac`, rồi `nam` |
+| Ai đang chơi, mỗi tên một lượt | `src/engine/nguoi-choi.js` | `node tests/qc.mjs moi` |
 | Phòng khách, đồ đạc, cây đào và cây mai | `src/living-room/`, `src/art/rooms.js` | Kê nhà, quét, lau, giao thừa |
 | Món Tết hiện trong phòng khách sau mỗi việc, cảnh về ngắm nhà | `src/living-room/do-tet.js` | `node tests/qc.mjs phong` |
 | Cây đào, cây mai, cành cắm bình | `src/art/cay.js` | Phòng khách, tuốt lá, trồng cây, bàn thờ, đàn |
@@ -27,6 +30,9 @@ node tests/play.mjs goi-banh bac  # chỉ thử một việc
 
 ## Luật
 
+- Mười bảy việc đầu không bao giờ khoá. Việc mới thì có `mo:'id-việc'` trong `content/days.js`: xong việc đó, người thân về, việc mới mở ra. Không dùng điểm hay sao.
+- Việc nhiều bước nhớ số bước đã xong ở `sv.buoc[id]`. Xong cả việc thì xoá đi.
+- Lượt đang chơi nằm ở `don-nha` như cũ, lượt của các tên khác nằm ở `don-nha-khac`. Chỉ lưu trên máy của người chơi, không gửi đi đâu.
 - Việc này không gọi mã của việc kia. Đồ dùng chung nằm ở `src/san/`, `src/living-room/`, `src/art/`.
 - Khác nhau giữa hai miền: trong `content/days.js` viết `['Bắc','Nam']`, trong mã dùng `v2('Bắc','Nam')` hoặc `VUNG.bac`.
 - Đàn là thú vui lúc rảnh, không thuộc việc Tết: chỉ mở từ lối "Phòng đàn" nhỏ trong cảnh nhà ở bìa, xong việc không mời đàn.
