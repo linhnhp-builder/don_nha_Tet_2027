@@ -13,7 +13,7 @@ const vao=i=>{chang=DAY[i].gd;DAY[i].viec?go(i):eve()};
 // việc mới mở khi người thân về. Mười bảy việc đầu không bao giờ khoá
 const conKhoa=d=>!!d.mo&&!sv.done[d.mo]&&!sv.done[d.id];
 const mo=f=>()=>{if(busy)return;audio();ac?.resume();f()};
-function chonMien(v){sv.mien=VUNG.v=v;store.set();document.body.dataset.mien=v;$('chon').hidden=true;if(ren&&document.body.classList.contains('ready'))st==='pho'?raPho():backdrop();list();if(st==='pho'&&!sv.ten)hoiTen()}
+function chonMien(v){const doiMien=sv.mien!==v;sv.mien=VUNG.v=v;store.set();if(doiMien)DL.gui('chon_mien');document.body.dataset.mien=v;$('chon').hidden=true;if(ren&&document.body.classList.contains('ready'))st==='pho'?raPho():backdrop();list();if(st==='pho'&&!sv.ten)hoiTen()}
 function list(){
   document.body.dataset.mien=VUNG.v;
   const nx=DAY.findIndex(d=>!sv.done[d.id]&&!conKhoa(d));
@@ -28,7 +28,7 @@ function list(){
 }
 function leave(){$('mung').innerHTML='';ghiBuoc();thoai();pid=null;showMarks(null);ghost();btn('');say('');late.length=0;ev=[];tws.length=0;if(P){P.L.forEach(q=>q.pr&&q.pr.o.parent?.remove(q.pr.o));P=null}bits.splice(0).forEach(q=>scene.remove(q));orb.visible=false;trail.forEach(q=>q.visible=false);orbL.color.set('#ffc46b');orbL.distance=3.6;CH?.leave?.();CH=null}
 const phongCua=d=>Array.isArray(d.phong)?tx(d.phong):d.phong;
-function go(i){$('list').hidden=true;$('back').hidden=false;const d=DAY[i];fade(()=>{leave();cur=i;D=d;pi=0;viecMoi='';st='viec';CH=CHORE[d.viec]();light(phongCua(d));camera(0);try{ren.compile(scene,cam)}catch{}wait(.45,()=>CH?.begin())},[tx(d.ngay),tx(d.n),tx(d.l),anhViec(d.id)],1350)}
+function go(i){$('list').hidden=true;$('back').hidden=false;const d=DAY[i];DL.bd(d);fade(()=>{leave();cur=i;D=d;pi=0;viecMoi='';st='viec';CH=CHORE[d.viec]();light(phongCua(d));camera(0);try{ren.compile(scene,cam)}catch{}wait(.45,()=>CH?.begin())},[tx(d.ngay),tx(d.n),tx(d.l),anhViec(d.id)],1350)}
 function home(){fade(()=>{leave();cur=-1;st='list';backdrop();list();$('list').hidden=false;$('back').hidden=true})}
 // bìa: phòng khách với cây của miền đang chọn, đứng giữa nhà cho dễ thấy
 function backdrop(){living(true);light(denPhong());sangTho(mucTho());const o=LV.o.mai;o.position.set(.25,0,1.7);o.rotation.y=.4;o.userData.tree.userData.bloom(1);for(const id of IDS){if(id==='mai'||id==='tham')continue;if(id==='dan'){LV.o.dan.visible=false;continue}const q=LV.o[id];q.visible=Math.hypot(q.position.x-.25,q.position.z-1.7)>1.5&&q.position.z<2}const ng=innerWidth>innerHeight||innerWidth>=760,x=innerHeight<=520?162.1:157.6;SHOT.biangang[0][0]=SHOT.biangang[1][0]=x;look(ng?'biangang':innerWidth>=600?'biavua':'bia',true)}

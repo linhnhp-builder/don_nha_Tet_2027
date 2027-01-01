@@ -4,6 +4,9 @@ Bản mới nhất ở trên cùng. Ngày theo giờ Việt Nam. Xem bản nào 
 
 Cách đánh số `X.Y.Z`: X khi làm lại lớn, Y khi có màn hoặc việc mới, Z khi sửa nhỏ.
 
+## Chưa đánh số · chưa lên web
+- **Cả game:** đo ẩn danh bằng GA4: người chơi từ đâu tới, bắt đầu và xong việc nào, lỗi. Màn hình không đổi. Chưa có mã GA4 thì không gửi gì. Hướng dẫn: [docs/do-luong.md](docs/do-luong.md).
+
 ## 3.3.0 · 1/1/2027 · lên web
 Ảnh từng màn trước và sau: [docs/release/3.3.0.md](docs/release/3.3.0.md). Gồm các bản 3.1.0 đến 3.2.3 bên dưới, chưa bản nào lên web riêng.
 - **Chia sẻ link:** tiêu đề, mô tả và ảnh mới.
