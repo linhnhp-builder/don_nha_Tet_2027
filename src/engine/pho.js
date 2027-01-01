@@ -1,4 +1,4 @@
-// ================= góc phố: mở game là đứng ngoài phố, chạm vào nhà mình để về
+// ================= góc phố: mở game là đứng ngoài phố, bấm nút Vào nhà hoặc chạm thẳng vào nhà mình để về
 const gonTen=s=>String(s??'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().replace(/^nhà\s+/i,'').slice(0,16).trim(),tenNha=()=>'Nhà '+(gonTen(sv.ten)||'Mình');
 let daVe=false; // lần về đầu tiên trong buổi chơi mới có tấm thẻ chào
 // nhà ngoài phố cũng đổi theo việc đã làm: cây nêu, câu đối, chậu hoa, dây đèn, người thân đứng cửa
@@ -8,8 +8,7 @@ function khungPho(tuc=true){const ng=innerWidth>innerHeight*1.05,ten=!$('ten').h
 function raPho(){leave();cur=-1;st='pho';const toi=denPhong()==='len-den';PHO.dat({ten:tenNha(),toi,mon:monPho()});light(toi?'pho-toi':'pho');khungPho();$('list').hidden=true;$('back').hidden=true;$('pho').hidden=false;ghiTen();document.querySelectorAll('#mien2 button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===VUNG.v));
   // chạm bất cứ chỗ nào trên nhà mình, từ thềm lên tới mái
   const O2=(x,y,z)=>scr(V(400+x,y,z)),trong=p=>{const a=O2(-PHO.NW-.3,7.4,0),b=O2(PHO.NW+.3,0,2.2);return p.x>Math.min(a.x,b.x)&&p.x<Math.max(a.x,b.x)&&p.y>a.y&&p.y<b.y};
-  CH={T:{trong,cua:V(400,1.8,.3)},down(p){if($('nguoi').hidden&&trong(p))vaoNha()}};moiVe()}
-const moiVe=()=>{if($('chon').hidden&&$('ten').hidden&&$('nguoi').hidden){say('Chạm vào nhà để về.');ghost(V(401.2,.4,7),V(400,1.7,.6),1.2)}};
+  CH={T:{trong,cua:V(400,1.8,.3)},down(p){if($('nguoi').hidden&&trong(p))vaoNha()}}}
 function vaoNha(ngay){if(busy||st!=='pho')return;const vao1=()=>{$('ten').hidden=$('nguoi').hidden=$('pho').hidden=true;leave();st='list';backdrop();list();$('list').hidden=false};if(ngay===1){vao1();return}
   audio();ac?.resume();busy=true;say('');ghost();$('pho').hidden=true;PHO.nhuong();S.goc(.8);S.vai(.8);buzz(10);look('phovao');wait(.75,()=>{fade(vao1,daVe?0:['Về tới nhà rồi',tenNha(),v2('Cửa mở sẵn đấy. Vào dọn nhà đón Tết thôi.','Cửa mở sẵn đó. Vô dọn nhà đón Tết thôi.')],daVe?0:1500);daVe=true})}
 // ---- đặt tên nhà: tấm biển trong khung gõ chữ và tấm biển ngoài phố đổi cùng lúc
@@ -19,7 +18,7 @@ function thuTen(){const n=gonTen($('oten').value);PHO.vietTen('Nhà '+(n||'Mình
 const timLuot=n=>[sv,...dsKhac()].find(q=>q.ten&&cungTen(q.ten,n));
 function treoBien(){let n=gonTen($('oten').value);if(nhaMoi){nhaMoi=false;const cu=n&&timLuot(n);if(!n){n='Mình';for(let i=2;timLuot(n);i++)n='Mình '+i}$('oten').blur();$('ten').hidden=true;audio();fade(()=>{if(cu!==sv)doiLuot(cu||{...moi(),mien:sv.mien,ten:n});raPho();PHO.vietTen(tenNha());S.xong()});return}
   // sửa tên nhà đang chơi: trùng tên người khác thì thêm số cho khỏi lẫn
-  n=n||'Mình';if(dsKhac().some(q=>cungTen(q.ten,n))){const g=n.slice(0,13).trim();for(let i=2;dsKhac().some(q=>cungTen(q.ten,n));i++)n=g+' '+i}sv.ten=n;store.set();$('oten').blur();$('ten').hidden=true;$('pho').hidden=false;ghiTen();PHO.vietTen(tenNha());khungPho(false);audio();S.xong();for(let i=0;i<10;i++)spark(V(400+(i-4.5)*.42,5.1,1.9));moiVe()}
+  n=n||'Mình';if(dsKhac().some(q=>cungTen(q.ten,n))){const g=n.slice(0,13).trim();for(let i=2;dsKhac().some(q=>cungTen(q.ten,n));i++)n=g+' '+i}sv.ten=n;store.set();$('oten').blur();$('ten').hidden=true;$('pho').hidden=false;ghiTen();PHO.vietTen(tenNha());khungPho(false);audio();S.xong();for(let i=0;i<10;i++)spark(V(400+(i-4.5)*.42,5.1,1.9))}
 $('oten').oninput=thuTen;$('ten').onsubmit=e=>{e.preventDefault();treoBien()};
 $('pvao').onclick=()=>vaoNha();$('huy').onclick=()=>{nhaMoi=false;$('oten').blur();$('ten').hidden=true;PHO.vietTen(tenNha());khungPho(false);hienNguoi()};$('pdoi').onclick=()=>{if(!busy)hoiTen()};$('rapho').onclick=()=>{if(!busy)fade(raPho)};
 document.querySelectorAll('#mien2 button').forEach(b=>b.onclick=()=>{if(!busy)chonMien(b.dataset.v)});
