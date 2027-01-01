@@ -40,7 +40,7 @@ Cách đánh số `X.Y.Z`: X khi làm lại lớn, Y khi có màn hoặc việc 
 - **Danh sách việc:** giao diện thẻ ảnh, chia Trước, Trong, Sau Tết.
 - **Cả game:** chọn Tết Bắc hoặc Tết Nam, đàn thành thú vui riêng.
 
-## 1.0.1 · 31/12/2026
+## 1.0.1 · 31/12/2026 · lên web
 - **Cả game:** tối ưu điện thoại, chơi được khi mất mạng.
 
 ## 1.0.0 · 31/12/2026
